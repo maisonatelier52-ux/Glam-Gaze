@@ -142,10 +142,10 @@ export default function Header() {
           <nav className="max-w-7xl mx-auto flex justify-center items-center h-full gap-8 xl:gap-12 uppercase font-semibold tracking-wide text-sm" style={{ color: "#1a1a1a" }}>
             {[
               { slug: "fashion", label: "fashion" },
+              { slug: "celebrity", label: "celebrity" },
               { slug: "teen", label: "teen" },
               { slug: "style", label: "style" },
               { slug: "business", label: "business" },
-              { slug: "actress", label: "actress" },
               { slug: "celebrity-wedding", label: "celebrity wedding" },
               { slug: "culture", label: "culture" },
               { slug: "living", label: "living" },

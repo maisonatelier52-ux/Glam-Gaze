@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import data from "@/data/data.json";
@@ -13,15 +16,27 @@ const fashionQuotes = [
   },
 ];
 
-export default function ReadMore({ articles }) {
+const INITIAL_COUNT = 6;
+
+export default function ReadMore({ articles, initialCount = INITIAL_COUNT }) {
   const authors = data.authors;
+  const [showAll, setShowAll] = useState(false);
+  const [quote, setQuote] = useState(fashionQuotes[0]);
+
+  // Pick the random quote after mount to avoid a hydration mismatch
+  useEffect(() => {
+    setQuote(fashionQuotes[Math.floor(Math.random() * fashionQuotes.length)]);
+  }, []);
 
   const getAuthorName = (id) => {
     const author = authors.find((a) => a.id === id);
     return author ? author.name : "Unknown";
   };
 
-  const quote = fashionQuotes[Math.floor(Math.random() * fashionQuotes.length)];
+  const visibleArticles = showAll ? articles : articles.slice(0, initialCount);
+  const remainingCount = articles.length - initialCount;
+  const hasMore = remainingCount > 0;
+
   return (
     <section className="max-w-7xl mx-auto px-6 pb-14">
       {/* HEADER */}
@@ -34,10 +49,10 @@ export default function ReadMore({ articles }) {
         {/* LEFT (2/3) */}
         <div className="lg:col-span-2">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-            {articles.map((item, index) => (
+            {visibleArticles.map((item) => (
               <Link
                 href={`/${item.category}/${item.slug}`}
-                key={index}
+                key={item.slug}
                 title={`View ${item.title}`}
               >
                 <article className="group cursor-pointer">
@@ -64,6 +79,22 @@ export default function ReadMore({ articles }) {
               </Link>
             ))}
           </div>
+
+          {/* VIEW ALL / SHOW LESS BUTTON */}
+          {hasMore && (
+            <div className="text-center mt-12">
+              <button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                aria-expanded={showAll}
+                className="px-8 py-3 border border-black text-xs font-bold uppercase tracking-[0.2em] hover:bg-black hover:text-white transition-colors duration-200"
+              >
+                {showAll
+                  ? "Show Less"
+                  : `View All Articles`}
+              </button>
+            </div>
+          )}
         </div>
 
         {/* RIGHT (1/3) → FASHION QUOTE */}
@@ -119,9 +150,7 @@ export default function ReadMore({ articles }) {
 
                 {/* Author */}
                 <footer className="mt-5">
-                  <cite
-                    className="not-italic text-[#c9a96e] text-[11px] uppercase tracking-[0.25em] font-medium"
-                  >
+                  <cite className="not-italic text-[#c9a96e] text-[11px] uppercase tracking-[0.25em] font-medium">
                     {quote.author}
                   </cite>
                 </footer>

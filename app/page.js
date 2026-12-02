@@ -93,7 +93,7 @@ export default function Home() {
     (a) => ["fashion", "style"].includes(a.category),
     4
   );
-  const celebrity = getArticles((a) => a.category === "actress", 4);
+  const celebrity = getArticles((a) => a.category === "celebrity", 4);
   const trendingNow = getArticles(() => true, 6);
   const mustRead = getArticles(() => true, 3);
   const nextGen = getArticles((a) => a.category === "teen", 4);

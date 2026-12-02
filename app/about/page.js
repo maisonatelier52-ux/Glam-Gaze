@@ -74,8 +74,8 @@ export default function AboutPage() {
       desc: "Profiles of established and emerging designers shaping the future of fashion.",
     },
     {
-      title: "Celebrity Style",
-      href: "/actress",
+      title: "Celebrity",
+      href: "/celebrity",
       desc: "The looks, trends, and fashion moments driving conversations worldwide.",
     },
     {

@@ -11,7 +11,7 @@ const validCategories = [
   "teen",
   "style",
   "business",
-  "actress",
+  "celebrity",
   "celebrity-wedding",
   "culture",
   "living",
@@ -22,7 +22,7 @@ const categoryNames = {
   teen: "Teen",
   style: "Style",
   business: "Business",
-  actress: "Actress",
+  celebrity: "Celebrity",
   "celebrity-wedding": "Celebrity Wedding",
   culture: "Culture",
   living: "Living",
@@ -41,8 +41,8 @@ const categoryDescriptions = {
   business:
     "Follow the latest fashion, beauty and lifestyle business news, brand developments and industry updates.",
 
-  actress:
-    "Get the latest actress news, celebrity style, beauty looks, career updates and entertainment stories.",
+  celebrity:
+    "Get the latest celebrity style news, beauty looks, career updates and entertainment stories.",
 
   "celebrity-wedding":
     "Explore celebrity wedding news, bridal style, engagement stories, ceremonies and luxury wedding trends.",
@@ -139,7 +139,7 @@ export default async function Category({ params }) {
   let celebrity;
   let latest;
 
-  if (normalizedCategory === "celebrity-wedding") {
+    if (normalizedCategory === "celebrity-wedding") {
     const PINNED_SLUG = "isabela-herrera-wedding";
 
     const pinnedArticle = filteredArticles.find(
@@ -150,17 +150,16 @@ export default async function Category({ params }) {
       (article) => article.slug !== PINNED_SLUG
     );
 
-    // Take latest 4, then append the pinned article as the 5th slot.
     articles = pinnedArticle
       ? [...remaining.slice(0, 4), pinnedArticle]
       : remaining.slice(0, 5);
 
     celebrity = remaining.slice(4, 8);
-    latest = remaining.slice(8, 14);
+    latest = remaining.slice(8);
   } else {
     articles = filteredArticles.slice(0, 5);
     celebrity = filteredArticles.slice(5, 9);
-    latest = filteredArticles.slice(9, 15);
+    latest = filteredArticles.slice(9);
   }
 
   const listedArticles = [

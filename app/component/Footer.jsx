@@ -7,7 +7,7 @@ export default function Footer() {
     { label: "Teen", href: "/teen" },
     { label: "Style", href: "/style" },
     { label: "Business", href: "/business" },
-    { label: "Actress", href: "/actress" },
+    { label: "Celebrity Style", href: "/celebrity" },
     { label: "Culture", href: "/culture" },
     { label: "Living", href: "/living" },
   ];

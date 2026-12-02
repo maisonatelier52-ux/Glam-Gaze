@@ -7,10 +7,10 @@ import { FaTwitter, FaInstagram, FaTiktok, FaMedium } from "react-icons/fa";
 const menuItems = [
   { name: "Home", link: "/" },
   { name: "Fashion", link: "/fashion" },
+  { name: "Celebrity", link: "/celebrity" },
   { name: "Teen", link: "/teen" },
   { name: "Style", link: "/style" },
   { name: "Business", link: "/business" },
-  { name: "Actress", link: "/actress" },
   { name: "Celebrity Wedding", link: "/celebrity-wedding" },
   { name: "Culture", link: "/culture" },
   { name: "Living", link: "/living" },
