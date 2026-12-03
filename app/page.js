@@ -105,19 +105,14 @@ export default function Home() {
     (a) => ["culture", "living"].includes(a.category),
     4
   );
-  const latestStories = sortedDate.slice(30, 39);
+  const moreStories = getArticles(() => true, 9);
 
   // JSON-LD
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Glam Glaze",
+    name: "GLAM GAZE",
     url: "https://www.theglamgaze.com",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://www.theglamgaze.com/search?q={search_term_string}",
-      "query-input": "required name=search_term_string",
-    },
     mainEntity: {
       "@type": "ItemList",
       itemListElement: sortedDate.slice(0, 10).map((article, index) => ({
@@ -171,7 +166,7 @@ export default function Home() {
 
       <OscarsSection title={"CULTURE & LIVING"} articles={cultureLiving} />
 
-      <Latest articles={latestStories} />
+      <Latest articles={moreStories} />
       <NewsletterModal />
 
     </div>

@@ -44,6 +44,8 @@ export default function ReadMoreSection({ currentArticle }) {
                 alt={item.title}
                 width={500}
                 height={400}
+                sizes="(min-width: 84rem) calc(73rem / 3), (min-width: 64rem) calc((100vw - 11rem) / 3), (min-width: 48rem) calc((100vw - 8rem) / 2), (min-width: 40rem) calc(100vw - 6rem), calc(100vw - 5rem)"
+                loading="lazy"
                 className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-300"
               />
 

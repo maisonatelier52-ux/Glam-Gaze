@@ -41,6 +41,7 @@ export default function MoreFromCategory({ currentArticle }) {
                   src={item.image}
                   alt={item.title}
                   fill
+                  sizes="80px"
                   className="object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
@@ -79,6 +80,8 @@ export default function MoreFromCategory({ currentArticle }) {
           alt="Sidebar promotional image"
           width={500}
           height={700}
+          sizes="(min-width: 64rem) calc((100vw - 10rem) / 3 - 2.5rem), (min-width: 40rem) calc(100vw - 5.5rem), calc(100vw - 4.5rem)"
+          loading="lazy"
           className="w-full rounded-lg object-cover"
         />
       </div>

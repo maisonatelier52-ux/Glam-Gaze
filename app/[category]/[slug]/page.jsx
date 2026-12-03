@@ -216,9 +216,12 @@ export default async function ArticlePage({ params }) {
             <div className="w-full mb-6 sm:mb-8">
               <Image
                 src={article.image}
-                alt={article.title}
-                width={1200}
-                height={700}
+                alt={article.imageAlt || article.title}
+                width={article.imageWidth || 1200}
+                height={article.imageHeight || 700}
+                sizes="(max-width: 1023px) calc(100vw - 32px), 768px"
+                loading="eager"
+                fetchPriority="high"
                 className="w-full h-auto object-contain"
               />
             </div>
@@ -232,7 +235,7 @@ export default async function ArticlePage({ params }) {
                 const source = article[`image${num}_source`];
 
                 return (
-                  <div key={num} className="pl-15 pr-5 max-w-3xl">
+                  <div key={num} className="max-w-3xl px-0 sm:px-5">
                     
                     {/* SECTION */}
                     {section?.trim() && (
