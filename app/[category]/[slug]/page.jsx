@@ -103,6 +103,9 @@ export default async function ArticlePage({ params }) {
 
   // Now safe to access author
   const author = data.authors.find((a) => a.id === article.authorId);
+  const sources = (article.sources ?? []).filter(
+    ({ title, url }) => title?.trim() && /^https?:\/\//i.test(url) && URL.canParse(url)
+  );
 
   const SITE_URL = "https://www.theglamgaze.com";
   const imageUrl = `${SITE_URL}${article.image}`;
@@ -287,6 +290,26 @@ export default async function ArticlePage({ params }) {
               })}
 
             </div>
+
+            {sources.length > 0 && (
+              <section
+                aria-labelledby="article-sources"
+                className="my-8 border-t border-gray-200 pt-6"
+              >
+                <h2 id="article-sources" className="mb-3 text-xl font-semibold">
+                  Sources &amp; References
+                </h2>
+                <ul className="list-disc space-y-2 pl-5 text-sm">
+                  {sources.map(({ title, url }) => (
+                    <li key={url}>
+                      <a href={url} className="wrap-break-word underline underline-offset-2">
+                        {title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             {/* AUTHOR BOX */}
             <AuthorBox author={author} />
