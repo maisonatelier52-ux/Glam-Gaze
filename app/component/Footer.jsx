@@ -70,7 +70,7 @@ export default function Footer() {
           <span className="w-10 h-px bg-gradient-to-r from-transparent via-gray-500 to-transparent" />
 
           <p className="text-sm text-gray-300 max-w-md leading-relaxed">
-            The latest fashion news, celebrity style, fashion week updates, culture reviews, and videos on glam-gaze.com.
+            The latest fashion news, celebrity style, fashion week updates, culture reviews, and videos on theglamgaze.com.
           </p>
 
           {/* SOCIAL */}
