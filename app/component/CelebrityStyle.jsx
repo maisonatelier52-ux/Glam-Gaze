@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { getCategoryLabel } from "@/app/category-labels";
 import Link from "next/link";
 import data from "@/data/data.json";
 
@@ -40,7 +41,7 @@ export default function CelebrityStyleSection({ title, articles }) {
               />
 
               <p className="text-[12px] font-bold uppercase mt-3 tracking-wider text-gray-500">
-                {item.category}
+                {getCategoryLabel(item.category)}
               </p>
 
               <h3 className="font-semibold text-lg mt-1 group-hover:underline">

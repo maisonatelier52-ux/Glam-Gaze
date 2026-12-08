@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { getCategoryLabel } from "@/app/category-labels";
 import Image from "next/image";
 import Link from "next/link";
 import data from "@/data/data.json";
@@ -57,6 +58,9 @@ export default async function AuthorPage({ params }) {
   const articles = data.articles
     .filter((a) => a.authorId === author.id)
     .sort((a, b) => new Date(b.date) - new Date(a.date));
+  const selectedWork = (author.selectedWork ?? [])
+    .map((articleSlug) => articles.find((article) => article.slug === articleSlug))
+    .filter(Boolean);
 
   // JSON-LD
   const SITE_URL = "https://www.theglamgaze.com";
@@ -77,6 +81,7 @@ export default async function AuthorPage({ params }) {
     "@type": "Person",
     "@id": `${authorUrl}#person`,
     name: author.name,
+    jobTitle: author.role,
     description: author.meta_description || author.bio,
     url: authorUrl,
     image: `${SITE_URL}${author.photo || "/author.jpg"}`,
@@ -115,9 +120,35 @@ export default async function AuthorPage({ params }) {
             {author.name}
           </h1>
 
-          <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+          {author.role && (
+            <p className="mb-3 text-xs font-medium uppercase tracking-widest text-gray-600">
+              {author.role} at GLAM GAZE
+            </p>
+          )}
+
+          <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto whitespace-pre-line">
             {author.bio || "Writer at GLAM GAZE covering fashion and culture."}
           </p>
+
+          {selectedWork.length > 0 && (
+            <section aria-labelledby="selected-work" className="mt-6">
+              <h2 id="selected-work" className="text-sm font-semibold">
+                Selected bylines
+              </h2>
+              <ul className="mt-2 space-y-2 text-sm text-gray-700">
+                {selectedWork.map((article) => (
+                  <li key={article.slug}>
+                    <Link
+                      href={`/${article.category}/${article.slug}`}
+                      className="underline underline-offset-4 hover:text-black"
+                    >
+                      {article.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {/* SOCIAL MEDIA */}
           <div className="flex items-center justify-center gap-5 mt-6">
@@ -219,7 +250,7 @@ export default async function AuthorPage({ params }) {
                   <div className="mt-4">
 
                     <p className="text-[10px] tracking-[0.2em] uppercase text-gray-500 mb-2">
-                      {article.category}
+                      {getCategoryLabel(article.category)}
                     </p>
 
                     <h3 className="text-lg font-medium leading-snug group-hover:underline">

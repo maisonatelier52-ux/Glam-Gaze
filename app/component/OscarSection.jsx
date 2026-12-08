@@ -15,7 +15,7 @@ export default function OscarsSection({ title, articles }) {
       {/* HEADER */}
       <div className="flex items-center gap-5 mb-10">
         <div className="flex-1 h-px bg-gray-200" />
-        <h2 className="text-2xl font-semibold tracking-[0.2em] uppercase text-gray-500 whitespace-nowrap">
+        <h2 className="text-2xl font-semibold tracking-[0.2em] uppercase text-center text-gray-500">
           {title}
         </h2>
         <div className="flex-1 h-px bg-gray-200" />

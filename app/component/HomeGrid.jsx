@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { getCategoryLabel } from "@/app/category-labels";
 import Link from "next/link";
 import data from "@/data/data.json";
 
@@ -93,7 +94,7 @@ export default function HomeGrid({ articles = [] }) {
                 {/* TEXT */}
                 <div className="flex-1 pr-1">
                   <p className="text-[12px] sm:text-[10px] font-semibold uppercase text-gray-500 pb-2">
-                    {article.category}
+                    {getCategoryLabel(article.category)}
                   </p>
 
                   <p className="text-sm sm:text-base font-semibold leading-tight group-hover:underline pb-2">

@@ -113,76 +113,23 @@ const jsonLd = {
         "The editors, writers, and contributors who power GLAM GAZE's coverage of fashion, beauty, culture, and lifestyle.",
       "publisher": { "@id": "https://www.theglamgaze.com/#organization" },
     },
-    {
+    ...data.authors.map((author) => ({
       "@type": "Person",
-      "@id": "https://www.theglamgaze.com/author/sophia-rodriguez#person",
-      "name": "Sophia Rodriguez",
-      "jobTitle": "Senior Fashion Editor",
-      "url": "https://www.theglamgaze.com/author/sophia-rodriguez",
-      "worksFor": { "@id": "https://www.theglamgaze.com/#organization" },
-      "image": "https://www.theglamgaze.com/author/Sophia-Rodriguez.webp",
-      "description":
-        "Sophia tracks the global fashion landscape with a sharp eye for emerging talent and runway innovation.",
-    },
-    {
-      "@type": "Person",
-      "name": "Ava Miller",
-      "jobTitle": "Youth Culture Writer",
-      "worksFor": { "@id": "https://www.theglamgaze.com/#organization" },
-      "image": "https://www.theglamgaze.com/author/Ava-Miller.webp",
-      "description":
-        "Ava follows the trends shaping digital culture, viral aesthetics, social media movements, and new creative voices.",
-    },
-    {
-      "@type": "Person",
-      "name": "Elizabeth Carter",
-      "jobTitle": "Style Editor",
-      "worksFor": { "@id": "https://www.theglamgaze.com/#organization" },
-      "image": "https://www.theglamgaze.com/author/Elizabeth-Carter.webp",
-      "description":
-        "Elizabeth approaches fashion with a practical perspective, focusing on timeless dressing and modern essentials.",
-    },
-    {
-      "@type": "Person",
-      "name": "Scarlett Hayes",
-      "jobTitle": "Fashion Business Writer",
-      "worksFor": { "@id": "https://www.theglamgaze.com/#organization" },
-      "image": "https://www.theglamgaze.com/author/Scarlett-Hayes.webp",
-      "description":
-        "Scarlett reports on the industry's power players, retail shifts, and market trends.",
-    },
-    {
-      "@type": "Person",
-      "name": "Eleanor Vance",
-      "jobTitle": "Celebrity Style Writer",
-      "worksFor": { "@id": "https://www.theglamgaze.com/#organization" },
-      "image": "https://www.theglamgaze.com/author/Eleanor-Vance.webp",
-      "description":
-        "Eleanor tracks the fashion moments that dominate headlines — red carpets, street style, and celebrity wardrobes.",
-    },
-    {
-      "@type": "Person",
-      "name": "Lily Adam",
-      "jobTitle": "Lifestyle Writer",
-      "worksFor": { "@id": "https://www.theglamgaze.com/#organization" },
-      "image": "https://www.theglamgaze.com/author/Lily-Adam.webp",
-      "description":
-        "Lily covers travel, wellness, home inspiration, and modern living.",
-    },
-    {
-      "@type": "Person",
-      "name": "Isabella Rossi",
-      "jobTitle": "Culture Editor",
-      "worksFor": { "@id": "https://www.theglamgaze.com/#organization" },
-      "image": "https://www.theglamgaze.com/author/Isabella-Rossi.webp",
-      "description":
-        "Isabella explores where fashion intersects with art, entertainment, and society.",
-    },
+      "@id": `https://www.theglamgaze.com/author/${author.slug}#person`,
+      name: author.name,
+      jobTitle: author.role,
+      url: `https://www.theglamgaze.com/author/${author.slug}`,
+      worksFor: { "@id": "https://www.theglamgaze.com/#organization" },
+      image: `https://www.theglamgaze.com${author.photo}`,
+      description: author.meta_description,
+    })),
   ],
 };
 
 // Page
 export default function OurTeam() {
+  const featuredAuthor = data.authors.find((author) => author.slug === "sophia-rodriguez");
+
   return (
     <>
       {/* JSON-LD injected via Next.js script tag */}
@@ -223,28 +170,23 @@ export default function OurTeam() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <p className="text-xs tracking-[0.35em] uppercase text-[#b8972e] mb-4 font-medium">
-                Senior Fashion Editor
+                {featuredAuthor.role}
               </p>
 
               <h2
                 className="text-5xl font-serif mb-6"
                 style={{ fontFamily: "'Georgia', serif" }}
               >
-                Sophia Rodriguez
+                {featuredAuthor.name}
               </h2>
 
-              <p className="text-neutral-600 leading-8">
-                Sophia tracks the global fashion landscape with a sharp eye for
-                emerging talent and runway innovation. She's all about the ideas
-                shaping what's next, from the world's biggest fashion capitals
-                to the up-and-coming designers.
+              <p className="text-neutral-600 leading-8 whitespace-pre-line">
+                {featuredAuthor.bio}
               </p>
             </div>
 
             <div className="max-w-sm">
-              <AuthorCard
-                author={data.authors.find((a) => a.name === "Sophia Rodriguez")}
-              />
+              <AuthorCard author={featuredAuthor} />
             </div>
           </div>
         </section>
@@ -265,48 +207,11 @@ export default function OurTeam() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
-            <TeamBio
-              name="Ava Miller"
-              role="Youth Culture Writer"
-              image="/author/Ava-Miller.webp"
-              description="Ava follows the trends shaping digital culture. Viral aesthetics, social media movements, and new creative voices are all part of her beat."
-            />
-            <TeamBio
-              name="Elizabeth Carter"
-              role="Style Editor"
-              image="/author/Elizabeth-Carter.webp"
-              description="Elizabeth approaches fashion with a practical perspective. She looks at timeless dressing, modern essentials, and styling choices that feel personal rather than prescribed."
-            />
-            <TeamBio
-              name="Scarlett Hayes"
-              role="Fashion Business Writer"
-              image="/author/Scarlett-Hayes.webp"
-              description="Scarlett reports on the industry's power players, retail shifts, and market trends. Her reporting dives into the business decisions influencing fashion behind the scenes."
-            />
-            <TeamBio
-              name="Eleanor Vance"
-              role="Celebrity Style Writer"
-              image="/author/Eleanor-Vance.webp"
-              description="Eleanor tracks the fashion moments that dominate headlines. Red carpets, street style, and celebrity wardrobes all fall within her lens."
-            />
-            <TeamBio
-              name="Lily Adam"
-              role="Lifestyle Writer"
-              image="/author/Lily-Adam.webp"
-              description="Lily covers travel, wellness, home inspiration, and modern living. Her stories combine useful ideas with a polished sense of style."
-            />
-            <TeamBio
-              name="Isabella Rossi"
-              role="Culture Editor"
-              image="/author/Isabella-Rossi.webp"
-              description="Isabella explores where fashion intersects with art, entertainment, and society. She adds depth to trends that often move faster than the conversations surrounding them."
-            />
-            <TeamBio
-              name="Sophia Bennett"
-              role="Celebrity Wedding Writer"
-              image="/author/Sophia-Bennett.webp"
-              description="Sophia Bennett covers celebrity weddings, engagements, bridal fashion, luxury ceremonies, and exclusive relationship news from Hollywood and around the world."
-            />
+            {data.authors
+              .filter((author) => author !== featuredAuthor)
+              .map((author) => (
+                <TeamBio key={author.id} author={author} />
+              ))}
           </div>
         </section>
 
@@ -331,10 +236,10 @@ export default function OurTeam() {
             <p className="text-xl font-serif mb-8">A shared belief.</p>
 
             <p className="text-neutral-600 leading-8 text-lg">
-              Fashion is never just clothing. It's about culture, creativity,
+              Fashion is never just clothing. It&apos;s about culture, creativity,
               influence, and how people express themselves. Our team works to
               deliver stories that inform, inspire and give a clearer view of
-              the world shaping today's style landscape.
+              the world shaping today&apos;s style landscape.
             </p>
           </div>
         </section>
@@ -370,13 +275,13 @@ function AuthorCard({ author }) {
   );
 }
 
-function TeamBio({ name, role, description, image }) {
+function TeamBio({ author }) {
   return (
     <div className="border-t border-neutral-200 pt-6">
       <div className="relative w-16 h-16 mb-5 overflow-hidden rounded-full border border-neutral-200">
         <Image
-          src={image}
-          alt={name}
+          src={author.photo}
+          alt={author.name}
           fill
           className="object-cover"
           sizes="64px"
@@ -384,17 +289,19 @@ function TeamBio({ name, role, description, image }) {
       </div>
 
       <p className="text-[10px] tracking-[0.3em] uppercase text-[#b8972e] font-medium">
-        {role}
+        {author.role}
       </p>
 
       <h3
         className="mt-3 text-2xl font-serif"
         style={{ fontFamily: "'Georgia', serif" }}
       >
-        {name}
+        <Link href={`/author/${author.slug}`} className="hover:underline">
+          {author.name}
+        </Link>
       </h3>
 
-      <p className="mt-4 text-neutral-600 leading-7">{description}</p>
+      <p className="mt-4 text-neutral-600 leading-7 whitespace-pre-line">{author.bio}</p>
     </div>
   );
 }

@@ -1,7 +1,10 @@
 import { notFound, permanentRedirect } from "next/navigation";
+import { getCategoryLabel, getParentCategory } from "@/app/category-labels";
 import Image from "next/image";
 import data from "@/data/data.json";
+import { getArticleSites } from "@/app/article-sites";
 import AuthorBox from "@/app/component/AuthorBox";
+import ArticleReferences from "@/app/component/ArticleReferences";
 import NewsletterSection from "@/app/component/NewsLetter";
 import ReadMoreSection from "@/app/component/ReadMore";
 import Link from "next/link";
@@ -39,9 +42,9 @@ export async function generateMetadata({ params }) {
     },
 
     keywords: [
-      article.category,
-      `${article.category} news`,
-      `${article.category} trends`,
+      getCategoryLabel(article.category),
+      `${getCategoryLabel(article.category)} news`,
+      `${getCategoryLabel(article.category)} trends`,
       "latest news",
     ],
 
@@ -103,12 +106,10 @@ export default async function ArticlePage({ params }) {
 
   // Now safe to access author
   const author = data.authors.find((a) => a.id === article.authorId);
-  const sources = (article.sources ?? []).filter(
-    ({ title, url }) => title?.trim() && /^https?:\/\//i.test(url) && URL.canParse(url)
-  );
 
   const SITE_URL = "https://www.theglamgaze.com";
   const imageUrl = `${SITE_URL}${article.image}`;
+  const parentCategory = getParentCategory(normalizedCategory);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -144,7 +145,7 @@ export default async function ArticlePage({ params }) {
       },
     },
 
-    articleSection: article.category,
+    articleSection: getCategoryLabel(article.category),
   };
 
   const breadcrumbs = {
@@ -157,15 +158,18 @@ export default async function ArticlePage({ params }) {
         name: "Home",
         item: SITE_URL,
       },
+      ...(parentCategory
+        ? [{ "@type": "ListItem", position: 2, name: getCategoryLabel(parentCategory), item: `${SITE_URL}/${parentCategory}` }]
+        : []),
       {
         "@type": "ListItem",
-        position: 2,
-        name: article.category,
+        position: parentCategory ? 3 : 2,
+        name: getCategoryLabel(article.category),
         item: `${SITE_URL}/${article.category.toLowerCase().replace(/\s+/g, "-")}`,
       },
       {
         "@type": "ListItem",
-        position: 3,
+        position: parentCategory ? 4 : 3,
         name: article.title,
         item: `${SITE_URL}/${article.category.toLowerCase().replace(/\s+/g, "-")}/${article.slug}`,
       },
@@ -190,7 +194,7 @@ export default async function ArticlePage({ params }) {
         <div className="text-left">
 
           <p className="text-xs uppercase tracking-[2px] text-gray-500 mb-3">
-            {article.category}
+            {getCategoryLabel(article.category)}
           </p>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-semibold leading-tight mb-4">
@@ -291,25 +295,7 @@ export default async function ArticlePage({ params }) {
 
             </div>
 
-            {sources.length > 0 && (
-              <section
-                aria-labelledby="article-sources"
-                className="my-8 border-t border-gray-200 pt-6"
-              >
-                <h2 id="article-sources" className="mb-3 text-xl font-semibold">
-                  Sources &amp; References
-                </h2>
-                <ul className="list-disc space-y-2 pl-5 text-sm">
-                  {sources.map(({ title, url }) => (
-                    <li key={url}>
-                      <a href={url} className="wrap-break-word underline underline-offset-2">
-                        {title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+            <ArticleReferences sources={article.sources} relatedSites={getArticleSites(article)} />
 
             {/* AUTHOR BOX */}
             <AuthorBox author={author} />

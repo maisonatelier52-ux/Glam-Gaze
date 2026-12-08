@@ -1,4 +1,5 @@
 import CelebrityStyleSection from "./component/CelebrityStyle";
+import { CELEBRITY_STYLE_LABEL, FASHION_BUSINESS_LABEL } from "@/app/category-labels";
 import HomeGrid from "./component/HomeGrid";
 import MustRead from "./component/MustRead";
 import OscarsSection from "./component/OscarSection";
@@ -9,9 +10,9 @@ import NewsletterModal from "./component/NewsLetterModal";
 export async function generateMetadata() {
   const SITE_URL = "https://www.theglamgaze.com";
 
-  const title = "GLAM GAZE | Latest Fashion, Style, Business News";
+  const title = "GLAM GAZE | Latest Fashion, Style & Fashion Business News";
   const description =
-    "Discover the latest trends in fashion, celebrity style, business and living. Stay updated with fresh stories and insights.";
+    "Discover the latest trends in fashion, celebrity style, fashion business and living. Stay updated with fresh stories and insights.";
 
   const image = `${SITE_URL}/glam_gaze.png`;
 
@@ -27,7 +28,7 @@ export async function generateMetadata() {
       "style",
       "fashion news",
       "celebrity style",
-      "business trends",
+      "fashion business trends",
       "culture",
       "lifestyle",
     ],
@@ -90,19 +91,21 @@ export default function Home() {
 
   const homeGrid = getArticles(() => true, 7);
   const fashionStyle = getArticles(
-    (a) => ["fashion", "style"].includes(a.category),
+    (a) => ["fashion", "beauty-and-style"].includes(a.category),
     4
   );
-  const celebrity = getArticles((a) => a.category === "celebrity", 4);
+  const celebrity = getArticles(
+    (a) => a.category === "celebrity-style" || a.category === "celebrity-style/weddings",
+    4
+  );
   const trendingNow = getArticles(() => true, 6);
   const mustRead = getArticles(() => true, 3);
-  const nextGen = getArticles((a) => a.category === "teen", 4);
   const businessSection = getArticles(
-    (a) => a.category === "business",
+    (a) => a.category === "fashion-business",
     6
   );
   const cultureLiving = getArticles(
-    (a) => ["culture", "living"].includes(a.category),
+    (a) => ["culture", "culture/youth-culture", "living"].includes(a.category),
     4
   );
   const moreStories = getArticles(() => true, 9);
@@ -136,12 +139,12 @@ export default function Home() {
       {/* SEO INTRO */}
       <section className="sr-only mx-auto max-w-4xl py-10 text-center">
         <h1 className="text-3xl md:text-4xl font-semibold text-slate-900">
-          Latest Fashion, Celebrity Style & Business News
+          Latest Fashion, Celebrity Style & Fashion Business News
         </h1>
 
         <p className="mt-4 text-base leading-7 text-slate-600">
           Stay ahead with <strong>GLAM GAZE</strong>, your go-to destination for the
-          latest in fashion trends, celebrity style, business insights, and modern
+          latest in fashion trends, celebrity style, fashion business insights, and modern
           lifestyle. Explore curated stories covering runway highlights, industry
           movements, cultural shifts, and next-gen trends shaping the future.
         </p>
@@ -149,10 +152,10 @@ export default function Home() {
 
       <HomeGrid articles={homeGrid} />
 
-      <OscarsSection title={"FASHION & STYLE"} articles={fashionStyle} />
+      <OscarsSection title="Fashion, Beauty & Style" articles={fashionStyle} />
 
       <CelebrityStyleSection
-        title={"CELEBRITY STYLE"}
+        title={CELEBRITY_STYLE_LABEL}
         articles={celebrity}
       />
 
@@ -160,9 +163,7 @@ export default function Home() {
 
       <MustRead title={"MUST READ"} articles={mustRead} />
 
-      <OscarsSection title={"NEXT GEN"} articles={nextGen} />
-
-      <OscarsSection title={"BUSINESS & POWER"} articles={businessSection} />
+      <OscarsSection title={FASHION_BUSINESS_LABEL} articles={businessSection} />
 
       <OscarsSection title={"CULTURE & LIVING"} articles={cultureLiving} />
 

@@ -50,12 +50,14 @@ export default function GalleryPage() {
         {/* HEADER */}
         <section className="max-w-5xl mx-auto px-6 pt-20 pb-12 text-center">
           {/* Breadcrumb */}
-          <nav className="flex items-center justify-center gap-2 text-[9px] tracking-[0.3em] uppercase text-neutral-400 mb-10">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-center gap-2 text-[9px] tracking-[0.3em] uppercase text-neutral-400 mb-10">
             <Link href="/" className="hover:text-amber-700 transition-colors">Home</Link>
             <span>/</span>
-            <Link href="/celebrity-wedding" className="hover:text-amber-700 transition-colors">Weddings</Link>
+            <Link href="/celebrity-style" className="hover:text-amber-700 transition-colors">Celebrity Style</Link>
             <span>/</span>
-            <Link href="/celebrity-wedding/isabela-herrera-wedding" className="hover:text-amber-700 transition-colors">Isabela Herrera Velutini</Link>
+            <Link href="/celebrity-style/weddings" className="hover:text-amber-700 transition-colors">Weddings</Link>
+            <span>/</span>
+            <Link href="/celebrity-style/weddings/isabela-herrera-wedding" className="hover:text-amber-700 transition-colors">Isabela Herrera Velutini</Link>
             <span>/</span>
             <span className="text-amber-700">Gallery</span>
           </nav>
@@ -102,7 +104,7 @@ export default function GalleryPage() {
         {/* BACK LINK */}
         <div className="text-center pb-16">
           <Link
-            href="/celebrity-wedding/isabela-herrera-wedding"
+            href="/celebrity-style/weddings/isabela-herrera-wedding"
             className="inline-flex items-center gap-3 text-[10px] tracking-[0.3em] uppercase text-amber-700 hover:text-amber-900 transition-colors"
           >
             <span className="block w-8 h-px bg-current" />

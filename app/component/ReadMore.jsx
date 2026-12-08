@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { getCategoryLabel } from "@/app/category-labels";
 import Link from "next/link";
 import data from "@/data/data.json";
 
@@ -56,7 +57,7 @@ export default function ReadMoreSection({ currentArticle }) {
               <div className="absolute bottom-0 p-5 text-white">
 
                 <p className="text-[11px] uppercase tracking-widest mb-1">
-                  {item.category}
+                  {getCategoryLabel(item.category)}
                 </p>
 
                 <p className="text-lg font-semibold leading-snug group-hover:underline">

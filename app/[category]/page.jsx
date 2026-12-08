@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { BEAUTY_AND_STYLE_LABEL, CELEBRITY_STYLE_LABEL, CELEBRITY_WEDDINGS_LABEL, FASHION_BUSINESS_LABEL, YOUTH_CULTURE_LABEL, getCategoryLabel, getParentCategory } from "@/app/category-labels";
 import CelebrityStyleSection from "../component/CelebrityStyle";
 import HomeGridCategory from "../component/HomeGridCategory";
 import ReadMore from "../component/Latest";
@@ -8,22 +10,22 @@ const SITE_URL = "https://www.theglamgaze.com";
 
 const validCategories = [
   "fashion",
-  "teen",
-  "style",
-  "business",
-  "celebrity",
-  "celebrity-wedding",
+  "culture/youth-culture",
+  "beauty-and-style",
+  "fashion-business",
+  "celebrity-style",
+  "celebrity-style/weddings",
   "culture",
   "living",
 ];
 
 const categoryNames = {
   fashion: "Fashion",
-  teen: "Teen",
-  style: "Style",
-  business: "Business",
-  celebrity: "Celebrity",
-  "celebrity-wedding": "Celebrity Wedding",
+  "culture/youth-culture": YOUTH_CULTURE_LABEL,
+  "beauty-and-style": BEAUTY_AND_STYLE_LABEL,
+  "fashion-business": FASHION_BUSINESS_LABEL,
+  "celebrity-style": CELEBRITY_STYLE_LABEL,
+  "celebrity-style/weddings": CELEBRITY_WEDDINGS_LABEL,
   culture: "Culture",
   living: "Living",
 };
@@ -32,19 +34,19 @@ const categoryDescriptions = {
   fashion:
     "Discover the latest fashion news, runway trends, designer collections, celebrity style and industry updates from Glam Gaze.",
 
-  teen:
-    "Explore the latest teen fashion, beauty, culture, celebrity news and trends shaping youth style.",
+  "culture/youth-culture":
+    "Explore the fashion, beauty, entertainment, and emerging creatives shaping youth culture.",
 
-  style:
-    "Discover the latest style trends, celebrity looks, beauty inspiration and fashion updates from Glam Gaze.",
+  "beauty-and-style":
+    "Discover beauty and style trends, from makeup and hair inspiration to celebrity looks and everyday outfit ideas.",
 
-  business:
+  "fashion-business":
     "Follow the latest fashion, beauty and lifestyle business news, brand developments and industry updates.",
 
-  celebrity:
-    "Get the latest celebrity style news, beauty looks, career updates and entertainment stories.",
+  "celebrity-style":
+    "Explore celebrity fashion, red carpet and beauty looks, and wedding style.",
 
-  "celebrity-wedding":
+  "celebrity-style/weddings":
     "Explore celebrity wedding news, bridal style, engagement stories, ceremonies and luxury wedding trends.",
 
   culture:
@@ -70,7 +72,7 @@ export async function generateMetadata({ params }) {
   const image = `${SITE_URL}/glam_gaze.png`;
 
   const title =
-    normalizedCategory === "celebrity-wedding"
+    normalizedCategory === "celebrity-style/weddings"
       ? "Celebrity Wedding News, Trends & Updates | Glam Gaze"
       : `${categoryName} News, Trends & Updates | Glam Gaze`;
 
@@ -128,10 +130,15 @@ export default async function Category({ params }) {
   const description = categoryDescriptions[normalizedCategory];
   const canonicalUrl = `${SITE_URL}/${normalizedCategory}`;
 
+  const isCelebrityStyle = normalizedCategory === "celebrity-style";
+  const isWeddings = normalizedCategory === "celebrity-style/weddings";
+  const parentCategory = getParentCategory(normalizedCategory);
+
   const filteredArticles = data.articles
     .filter(
       (article) =>
-        article.category.toLowerCase() === normalizedCategory
+        article.category.toLowerCase() === normalizedCategory ||
+        getParentCategory(article.category.toLowerCase()) === normalizedCategory
     )
     .sort((a, b) => new Date(b.date) - new Date(a.date));
 
@@ -139,7 +146,7 @@ export default async function Category({ params }) {
   let celebrity;
   let latest;
 
-    if (normalizedCategory === "celebrity-wedding") {
+  if (isWeddings) {
     const PINNED_SLUG = "isabela-herrera-wedding";
 
     const pinnedArticle = filteredArticles.find(
@@ -184,7 +191,7 @@ export default async function Category({ params }) {
         "@type": "ListItem",
         position: index + 1,
         name: article.title,
-        url: `${SITE_URL}/${normalizedCategory}/${article.slug}`,
+        url: `${SITE_URL}/${article.category}/${article.slug}`,
       })),
     },
   };
@@ -199,9 +206,12 @@ export default async function Category({ params }) {
         name: "Home",
         item: SITE_URL,
       },
+      ...(parentCategory
+        ? [{ "@type": "ListItem", position: 2, name: getCategoryLabel(parentCategory), item: `${SITE_URL}/${parentCategory}` }]
+        : []),
       {
         "@type": "ListItem",
-        position: 2,
+        position: parentCategory ? 3 : 2,
         name: categoryName,
         item: canonicalUrl,
       },
@@ -229,7 +239,7 @@ export default async function Category({ params }) {
       {/* HEADING */}
       <div className="text-center py-6 mb-10 mt-4">
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-wide">
-          {normalizedCategory === "celebrity-wedding" ? (
+          {isWeddings ? (
             <>
               Celebrity Wedding News, Trends & Latest Updates
             </>
@@ -244,6 +254,21 @@ export default async function Category({ params }) {
         <p className="max-w-2xl mx-auto text-gray-600 text-sm sm:text-base mt-3">
           {description}
         </p>
+        {normalizedCategory === "culture" && (
+          <Link href="/culture/youth-culture" className="mt-4 inline-block text-sm font-medium underline underline-offset-4">
+            {YOUTH_CULTURE_LABEL}
+          </Link>
+        )}
+        {isCelebrityStyle && (
+          <Link href="/celebrity-style/weddings" className="mt-4 inline-block text-sm font-medium underline underline-offset-4">
+            {CELEBRITY_WEDDINGS_LABEL}
+          </Link>
+        )}
+        {parentCategory && (
+          <Link href={`/${parentCategory}`} className="mt-4 inline-block text-sm font-medium underline underline-offset-4">
+            {getCategoryLabel(parentCategory)}
+          </Link>
+        )}
       </div>
 
       <HomeGridCategory articles={articles} />

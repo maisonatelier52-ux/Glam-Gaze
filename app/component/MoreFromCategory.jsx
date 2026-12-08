@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { getCategoryLabel } from "@/app/category-labels";
 import Link from "next/link";
 import data from "@/data/data.json";
 
@@ -22,7 +23,7 @@ export default function MoreFromCategory({ currentArticle }) {
           More From
         </p>
         <div className="text-base font-bold uppercase tracking-widest">
-          {currentArticle.category}
+          {getCategoryLabel(currentArticle.category)}
         </div>
       </div>
 
@@ -64,10 +65,10 @@ export default function MoreFromCategory({ currentArticle }) {
       <Link
         href={`/${currentArticle.category}`}
         className="mt-6 flex items-center justify-between w-full border border-black px-4 py-3 group hover:bg-black hover:text-white transition-colors duration-200"
-        title={`View All ${currentArticle.category}`}
+        title={`View All ${getCategoryLabel(currentArticle.category)}`}
       >
         <span className="text-[11px] uppercase tracking-[2px] font-semibold">
-          View All {currentArticle.category}
+          View All {getCategoryLabel(currentArticle.category)}
         </span>
         <span className="text-lg leading-none group-hover:translate-x-1 transition-transform duration-200">
           →

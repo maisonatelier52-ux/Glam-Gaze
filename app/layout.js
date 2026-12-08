@@ -11,7 +11,7 @@ const bodoni = Bodoni_Moda({
 });
 
 export const metadata = {
-  title: "Glam Gaze | Fashion, Style, Business News",
+  title: "Glam Gaze | Fashion, Style & Fashion Business News",
   description:
     "Glam Gaze covers fashion, culture, lifestyle, and global trends shaping modern style.",
   icons: {

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { BEAUTY_AND_STYLE_LABEL, CELEBRITY_STYLE_LABEL, CELEBRITY_WEDDINGS_LABEL, FASHION_BUSINESS_LABEL, YOUTH_CULTURE_LABEL } from "@/app/category-labels";
 import Link from "next/link";
 import { FiX, FiChevronDown } from "react-icons/fi";
 import { FaTwitter, FaInstagram, FaTiktok, FaMedium } from "react-icons/fa";
@@ -7,12 +8,22 @@ import { FaTwitter, FaInstagram, FaTiktok, FaMedium } from "react-icons/fa";
 const menuItems = [
   { name: "Home", link: "/" },
   { name: "Fashion", link: "/fashion" },
-  { name: "Celebrity", link: "/celebrity" },
-  { name: "Teen", link: "/teen" },
-  { name: "Style", link: "/style" },
-  { name: "Business", link: "/business" },
-  { name: "Celebrity Wedding", link: "/celebrity-wedding" },
-  { name: "Culture", link: "/culture" },
+  {
+    name: CELEBRITY_STYLE_LABEL,
+    children: [
+      { name: "All Celebrity Style", link: "/celebrity-style" },
+      { name: CELEBRITY_WEDDINGS_LABEL, link: "/celebrity-style/weddings" },
+    ],
+  },
+  { name: BEAUTY_AND_STYLE_LABEL, link: "/beauty-and-style" },
+  { name: FASHION_BUSINESS_LABEL, link: "/fashion-business" },
+  {
+    name: "Culture",
+    children: [
+      { name: "All Culture", link: "/culture" },
+      { name: YOUTH_CULTURE_LABEL, link: "/culture/youth-culture" },
+    ],
+  },
   { name: "Living", link: "/living" },
   { name: "About", link: "/about" },
 ];
@@ -152,9 +163,14 @@ export default function MenuSidebar({ open, setOpen }) {
                 </Link>
               ) : (
                 <>
-                  <div
+                  <button
+                    type="button"
+                    aria-expanded={openItem === item.name}
                     onClick={() => toggleMenu(item.name)}
                     style={{
+                      width: "100%",
+                      background: "transparent",
+                      border: 0,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "space-between",
@@ -177,7 +193,7 @@ export default function MenuSidebar({ open, setOpen }) {
                         color: "#444",
                       }}
                     />
-                  </div>
+                  </button>
                   {openItem === item.name && (
                     <div style={{ paddingBottom: "12px", paddingLeft: "12px" }}>
                       {item.children.map((child) => (
@@ -192,12 +208,12 @@ export default function MenuSidebar({ open, setOpen }) {
                             fontSize: "10px",
                             letterSpacing: "0.2em",
                             textTransform: "uppercase",
-                            color: "#555",
+                            color: "#999",
                             textDecoration: "none",
                             transition: "color 0.2s",
                           }}
                           onMouseEnter={e => e.currentTarget.style.color = "#fff"}
-                          onMouseLeave={e => e.currentTarget.style.color = "#555"}
+                          onMouseLeave={e => e.currentTarget.style.color = "#999"}
                         >
                           {child.name}
                         </Link>

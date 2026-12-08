@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
+import { BEAUTY_AND_STYLE_LABEL, CELEBRITY_STYLE_LABEL, FASHION_BUSINESS_LABEL, getCategoryLabel } from "@/app/category-labels";
 import { FiSearch, FiMenu, FiX } from "react-icons/fi";
 import MenuSidebar from "./MenuSidebar";
 import Link from "next/link";
@@ -142,11 +143,9 @@ export default function Header() {
           <nav className="max-w-7xl mx-auto flex justify-center items-center h-full gap-8 xl:gap-12 uppercase font-semibold tracking-wide text-sm" style={{ color: "#1a1a1a" }}>
             {[
               { slug: "fashion", label: "fashion" },
-              { slug: "celebrity", label: "celebrity" },
-              { slug: "teen", label: "teen" },
-              { slug: "style", label: "style" },
-              { slug: "business", label: "business" },
-              { slug: "celebrity-wedding", label: "celebrity wedding" },
+              { slug: "celebrity-style", label: CELEBRITY_STYLE_LABEL },
+              { slug: "beauty-and-style", label: BEAUTY_AND_STYLE_LABEL },
+              { slug: "fashion-business", label: FASHION_BUSINESS_LABEL },
               { slug: "culture", label: "culture" },
               { slug: "living", label: "living" },
             ].map((item) => (
@@ -208,7 +207,7 @@ export default function Header() {
                           style={{ borderBottom: "0.5px solid #e8d5c4" }}
                         >
                           <p className="text-xs uppercase tracking-widest mb-1" style={{ color: "#b08d6e", fontFamily: "sans-serif" }}>
-                            {article.category}
+                            {getCategoryLabel(article.category)}
                           </p>
                           <p className="text-sm group-hover:text-[#b08d6e] transition-colors" style={{ fontFamily: "Georgia, 'Times New Roman', serif", color: "#1a1a1a" }}>
                             {highlight(article.title, query.trim())}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { getCategoryLabel } from "@/app/category-labels";
 import Image from "next/image";
 import Link from "next/link";
 import data from "@/data/data.json";
@@ -67,7 +68,7 @@ export default function ReadMore({ articles, initialCount = INITIAL_COUNT }) {
                   />
                   {/* TEXT */}
                   <p className="text-[11px] font-bold uppercase mt-3 tracking-wider text-gray-500">
-                    {item.category}
+                    {getCategoryLabel(item.category)}
                   </p>
                   <h3 className="text-lg font-semibold mt-1 group-hover:underline leading-snug">
                     {item.title}

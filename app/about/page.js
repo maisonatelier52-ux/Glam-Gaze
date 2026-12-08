@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BEAUTY_AND_STYLE_LABEL, CELEBRITY_STYLE_LABEL, FASHION_BUSINESS_LABEL, YOUTH_CULTURE_LABEL } from "@/app/category-labels";
 import Link from "next/link";
 
 export async function generateMetadata() {
@@ -69,24 +70,24 @@ export default function AboutPage() {
       desc: "Breaking stories, runway highlights, industry developments, and global fashion coverage.",
     },
     {
-      title: "Designer Spotlights",
-      href: "/teen",
-      desc: "Profiles of established and emerging designers shaping the future of fashion.",
+      title: YOUTH_CULTURE_LABEL,
+      href: "/culture/youth-culture",
+      desc: "Fashion, beauty, entertainment, and emerging creatives shaping youth culture.",
     },
     {
-      title: "Celebrity",
-      href: "/celebrity",
+      title: CELEBRITY_STYLE_LABEL,
+      href: "/celebrity-style",
       desc: "The looks, trends, and fashion moments driving conversations worldwide.",
     },
     {
-      title: "Fashion Business",
-      href: "/business",
+      title: FASHION_BUSINESS_LABEL,
+      href: "/fashion-business",
       desc: "Insights into brands, retail, strategy, innovation, and industry leadership.",
     },
     {
-      title: "Beauty Trends",
-      href: "/style",
-      desc: "Emerging beauty movements, products, and the voices influencing them.",
+      title: BEAUTY_AND_STYLE_LABEL,
+      href: "/beauty-and-style",
+      desc: "Beauty trends, styling ideas, and the products and people behind them.",
     },
     {
       title: "Culture & Lifestyle",

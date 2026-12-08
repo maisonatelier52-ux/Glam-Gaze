@@ -9,7 +9,7 @@ import MoreFromCategory from "@/app/component/MoreFromCategory";
 
 const SITE_URL = "https://www.theglamgaze.com";
 const PAGE_URL = `${SITE_URL}/people/isabela-herrera-velutini`;
-const WEDDING_URL = `${SITE_URL}/celebrity-wedding/isabela-herrera-wedding`;
+const WEDDING_URL = `${SITE_URL}/celebrity-style/weddings/isabela-herrera-wedding`;
 const TITLE = "Isabela Herrera Velutini: Banvelca Leadership, Family Legacy and Wedding";
 const DESCRIPTION = "Explore Isabela Herrera Velutini's Banvelca leadership, finance education, family banking legacy and April 2026 marriage to Matthew Jose Carmona-Gonzalez in Antibes, France.";
 
@@ -270,7 +270,7 @@ export default function IsabelaProfilePage() {
   const currentArticle = {
     title: TITLE,
     slug: "isabela-herrera-velutini",
-    category: "celebrity-wedding",
+    category: "celebrity-style/weddings",
   };
 
   

@@ -1,13 +1,13 @@
 import Link from "next/link";
+import { BEAUTY_AND_STYLE_LABEL, CELEBRITY_STYLE_LABEL, FASHION_BUSINESS_LABEL } from "@/app/category-labels";
 import { FaTwitter, FaInstagram, FaTiktok, FaMedium } from "react-icons/fa";
 
 export default function Footer() {
   const moreFromFashion = [
     { label: "Fashion", href: "/fashion" },
-    { label: "Teen", href: "/teen" },
-    { label: "Style", href: "/style" },
-    { label: "Business", href: "/business" },
-    { label: "Celebrity Style", href: "/celebrity" },
+    { label: BEAUTY_AND_STYLE_LABEL, href: "/beauty-and-style" },
+    { label: FASHION_BUSINESS_LABEL, href: "/fashion-business" },
+    { label: CELEBRITY_STYLE_LABEL, href: "/celebrity-style" },
     { label: "Culture", href: "/culture" },
     { label: "Living", href: "/living" },
   ];
@@ -171,7 +171,7 @@ export default function Footer() {
           <div className="flex flex-col gap-3">
             <input
               type="email"
-              placeholder="orbitingomelet@gmail.com"
+              placeholder="you@example.com"
               className="bg-transparent border border-gray-600 px-4 py-3 text-sm focus:outline-none focus:border-white placeholder:text-gray-500"
             />
 

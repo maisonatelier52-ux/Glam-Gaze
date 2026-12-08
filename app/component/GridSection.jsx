@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
+import { getCategoryLabel } from "@/app/category-labels";
 import Image from "next/image";
 import Link from "next/link";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
@@ -143,7 +144,7 @@ export default function OscarsSection({ title, articles }) {
               />
 
               <p className="text-[11px] sm:text-[12px] font-bold uppercase mt-3 tracking-wider">
-                {item.category}
+                {getCategoryLabel(item.category)}
               </p>
 
               <h3 className="font-semibold text-base sm:text-lg mt-1 group-hover:underline">

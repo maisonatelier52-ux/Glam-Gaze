@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { getCategoryLabel } from "@/app/category-labels";
 import Link from "next/link";
 import data from "@/data/data.json"
 
@@ -34,7 +35,7 @@ export default function HomeGridCategory({ articles = [] }) {
                     />
 
                     <div className="text-center">
-                        <p className="text-md font-semibold uppercase text-gray-500 pt-2">{article.category}</p>
+                        <p className="text-md font-semibold uppercase text-gray-500 pt-2">{getCategoryLabel(article.category)}</p>
 
                         <p className="mt-1 text-lg font-semibold hover:underline">
                         {article.title}
@@ -61,7 +62,7 @@ export default function HomeGridCategory({ articles = [] }) {
                 height={500}
                 className="w-full h-[840px] object-cover"
                 />
-                <p className="text-md font-semibold text-center uppercase text-gray-500 pt-2">{centerArticle.category}</p>
+                <p className="text-md font-semibold text-center uppercase text-gray-500 pt-2">{getCategoryLabel(centerArticle.category)}</p>
 
                 <h2 className="mt-2 text-2xl font-bold hover:underline text-center">
                 {centerArticle.title}
@@ -89,7 +90,7 @@ export default function HomeGridCategory({ articles = [] }) {
                     />
 
                     <div className="text-center">
-                        <p className="text-md font-semibold uppercase text-gray-500 pt-2">{article.category}</p>
+                        <p className="text-md font-semibold uppercase text-gray-500 pt-2">{getCategoryLabel(article.category)}</p>
 
                         <h3 className="mt-3 text-lg font-semibold hover:underline">
                         {article.title}

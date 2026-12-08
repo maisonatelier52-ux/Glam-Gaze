@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { getCategoryLabel } from "@/app/category-labels";
 import Link from "next/link";
 import data from "@/data/data.json";
 
@@ -50,7 +51,7 @@ export default function MustRead({ articles }) {
 
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">
-                    {item.category}
+                    {getCategoryLabel(item.category)}
                   </p>
 
                   <h3 className="text-sm md:text-base font-medium mt-1 leading-snug text-gray-200 

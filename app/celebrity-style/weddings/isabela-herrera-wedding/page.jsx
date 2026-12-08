@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { permanentRedirect } from "next/navigation";
+import { CELEBRITY_STYLE_LABEL, CELEBRITY_WEDDINGS_LABEL } from "@/app/category-labels";
 
 const baseUrl = "https://www.theglamgaze.com";
-const pageUrl = `${baseUrl}/celebrity-wedding/isabela-herrera-wedding`;
+const pageUrl = `${baseUrl}/celebrity-style/weddings/isabela-herrera-wedding`;
 const ogImage = `${baseUrl}/isabela-herrera/mathew-isabela.webp`;
 
 const seoTitle = "Isabela Herrera Velutini Wedding at Hotel du Cap-Eden-Roc";
@@ -157,8 +157,9 @@ const jsonLd = {
       "@id": `${pageUrl}#breadcrumb`,
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
-        { "@type": "ListItem", position: 2, name: "Celebrity Weddings", item: `${baseUrl}/celebrity-wedding` },
-        { "@type": "ListItem", position: 3, name: "Isabela Herrera Velutini Wedding", item: pageUrl },
+        { "@type": "ListItem", position: 2, name: CELEBRITY_STYLE_LABEL, item: `${baseUrl}/celebrity-style` },
+        { "@type": "ListItem", position: 3, name: CELEBRITY_WEDDINGS_LABEL, item: `${baseUrl}/celebrity-style/weddings` },
+        { "@type": "ListItem", position: 4, name: "Isabela Herrera Velutini Wedding", item: pageUrl },
       ],
     },
   ],
@@ -166,20 +167,20 @@ const jsonLd = {
 
 // DATA
 const credits = [
-  { role: "Content Creation & Editorial Documentation", name: "Olivia & Living Event Content", url: null },
-  { role: "Planning & Design", name: "Lavender & Rose", url: null },
-  { role: "Photography", name: "Jose Villa Photography", url: null },
-  { role: "Videography", name: "Plus Two Films", url: null },
+  { role: "Content Creation & Editorial Documentation", name: "Olivia & Living Event Content", url: "https://oliviaandliving.com/" },
+  { role: "Planning & Design", name: "Lavender & Rose", url: "https://lavenderandrose.com/" },
+  { role: "Photography", name: "Jose Villa Photography", url: "https://www.josevilla.com/" },
+  { role: "Videography", name: "Plus Two Films", url: "https://plustwofilms.com/" },
   { role: "Wardrobe Styling", name: "Carrie L. Goldberg / CLG Creative", url: null },
-  { role: "Floral & Event Design", name: "Vincenzo Dascanio Studio", url: null },
+  { role: "Floral & Event Design", name: "Vincenzo Dascanio Studio", url: "https://www.vincenzodascanio.it/" },
   { role: "Couture / Custom Bridal Looks", name: "Maison Valentino and Schiaparelli", url: null },
-  { role: "Hair", name: "IGK / IGK Salons and Aaron Grenia", url: null },
-  { role: "Makeup", name: "Dawn Artists, with Niamh Frain", url: null },
+  { role: "Hair", name: "IGK / IGK Salons and Aaron Grenia", url: "https://www.igkhair.com/pages/about-us" },
+  { role: "Makeup", name: "Dawn Artists, with Niamh Frain", url: "https://dawnartists.com/pages/niamh-artist-profile" },
   { role: "Wellness", name: "Rise Up Beauty", url: null },
-  { role: "Wedding Cake", name: "Bastien Blanc-Tailleur", url: null },
-  { role: "Music & Live Entertainment", name: "ALR Music", url: null },
-  { role: "Creative Performances / Show Design", name: "Gabriele Rizzi Lab", url: null },
-  { role: "Location", name: "Hotel du Cap-Eden-Roc, Cap d'Antibes, France", url: "https://www.hdcer.com" },
+  { role: "Wedding Cake", name: "Bastien Blanc-Tailleur", url: "https://www.bastien-blanc-tailleur.com/en" },
+  { role: "Music & Live Entertainment", name: "ALR Music", url: "https://www.alrmusic.co.uk/weddings" },
+  { role: "Creative Performances / Show Design", name: "Gabriele Rizzi Lab", url: "https://www.gabrielerizzilab.com/" },
+  { role: "Location", name: "Hotel du Cap-Eden-Roc, Cap d'Antibes, France", url: "https://www.oetkerhotels.com/hotels/hotel-du-cap-eden-roc/" },
 ];
 
 const atAGlance = [
@@ -219,7 +220,7 @@ function GalleryLink() {
       </p>
 
       <Link
-        href="/celebrity-wedding/isabela-herrera-wedding/gallery"
+        href="/celebrity-style/weddings/isabela-herrera-wedding/gallery"
         className="group inline-flex items-center gap-4 border border-amber-600/30 px-10 py-4 text-[10px] tracking-[0.35em] uppercase text-amber-700 hover:bg-amber-700 hover:text-white hover:border-amber-700 transition-all duration-300"
       >
         <span>View Full Gallery</span>
@@ -245,7 +246,7 @@ function GalleryLink() {
         ].map(({ src, alt }) => (
           <Link
             key={src}
-            href="/celebrity-wedding/isabela-herrera-wedding/gallery"
+            href="/celebrity-style/weddings/isabela-herrera-wedding/gallery"
             className="relative flex-1 overflow-hidden group/thumb"
             style={{ minWidth: 0, height: 180 }}
           >
@@ -267,13 +268,7 @@ function GalleryLink() {
   );
 }
 
-export default async function IsabelaWeddingPage({ params }) {
-  const { category } = await params;
-
-  if (category !== "celebrity-wedding") {
-    permanentRedirect("/celebrity-wedding/isabela-herrera-wedding");
-  }
-
+export default function IsabelaWeddingPage() {
   return (
     <>
       {/* JSON-LD injected into <head> via Next.js script tag */}
@@ -438,7 +433,7 @@ export default async function IsabelaWeddingPage({ params }) {
             <div className="space-y-5 text-sm leading-8 text-neutral-500">
               <p>Wardrobe styling was guided by <strong className="text-neutral-700 font-medium">Carrie L. Goldberg / CLG Creative</strong>, whose approach unified couture, tailoring, and visual storytelling into a coherent aesthetic language across the weekend. Structured silhouettes, refined monochromatic palettes, and garments designed to feel timeless rather than trend-driven.</p>
               <h3 className="font-cormorant text-xl text-neutral-900 pt-2">Valentino and Schiaparelli Couture</h3>
-              <p>The couture dimension drew from the ateliers of <strong className="text-neutral-700 font-medium">Maison Valentino and Schiaparelli</strong>, two houses synonymous with European craftsmanship, dramatic silhouette work, and historic couture traditions. Their presence added a distinctly haute couture sensibility, reinforcing the balance between aristocratic restraint and theatrical elegance.</p>
+              <p>The couture dimension drew from the ateliers of <strong className="text-neutral-700 font-medium"><a href="https://www.valentino.com/" className="underline underline-offset-2">Maison Valentino</a> and <a href="https://www.schiaparelli.com/" className="underline underline-offset-2">Schiaparelli</a></strong>, two houses synonymous with European craftsmanship, dramatic silhouette work, and historic couture traditions. Their presence added a distinctly haute couture sensibility, reinforcing the balance between aristocratic restraint and theatrical elegance.</p>
             </div>
             <GoldRule className="mt-8" />
             <p className="mt-6 text-sm leading-8 text-neutral-500">
@@ -494,7 +489,9 @@ export default async function IsabelaWeddingPage({ params }) {
               {credits.map(({ role, name, url }) => (
                 <div key={role} className="credit-item border-r border-b border-amber-600/10 p-7">
                   <p className="text-[9px] tracking-[0.28em] uppercase text-amber-700/70 mb-2">{role}</p>
-                  <p className="font-cormorant text-lg font-light text-neutral-800 leading-snug">{name}</p>
+                  <p className="font-cormorant text-lg font-light text-neutral-800 leading-snug">
+                    {url ? <a href={url} className="underline underline-offset-2">{name}</a> : name}
+                  </p>
                 </div>
               ))}
             </div>
