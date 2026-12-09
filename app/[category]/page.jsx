@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { BEAUTY_AND_STYLE_LABEL, CELEBRITY_STYLE_LABEL, CELEBRITY_WEDDINGS_LABEL, FASHION_BUSINESS_LABEL, YOUTH_CULTURE_LABEL, getCategoryLabel, getParentCategory } from "@/app/category-labels";
+import { getCategoryLabel, getChildCategories, getParentCategory, subcategories } from "@/app/category-labels";
 import CelebrityStyleSection from "../component/CelebrityStyle";
 import HomeGridCategory from "../component/HomeGridCategory";
 import ReadMore from "../component/Latest";
@@ -10,32 +10,17 @@ const SITE_URL = "https://www.theglamgaze.com";
 
 const validCategories = [
   "fashion",
-  "culture/youth-culture",
   "beauty-and-style",
   "fashion-business",
   "celebrity-style",
-  "celebrity-style/weddings",
   "culture",
   "living",
+  ...Object.keys(subcategories),
 ];
-
-const categoryNames = {
-  fashion: "Fashion",
-  "culture/youth-culture": YOUTH_CULTURE_LABEL,
-  "beauty-and-style": BEAUTY_AND_STYLE_LABEL,
-  "fashion-business": FASHION_BUSINESS_LABEL,
-  "celebrity-style": CELEBRITY_STYLE_LABEL,
-  "celebrity-style/weddings": CELEBRITY_WEDDINGS_LABEL,
-  culture: "Culture",
-  living: "Living",
-};
 
 const categoryDescriptions = {
   fashion:
     "Discover the latest fashion news, runway trends, designer collections, celebrity style and industry updates from Glam Gaze.",
-
-  "culture/youth-culture":
-    "Explore the fashion, beauty, entertainment, and emerging creatives shaping youth culture.",
 
   "beauty-and-style":
     "Discover beauty and style trends, from makeup and hair inspiration to celebrity looks and everyday outfit ideas.",
@@ -45,9 +30,6 @@ const categoryDescriptions = {
 
   "celebrity-style":
     "Explore celebrity fashion, red carpet and beauty looks, and wedding style.",
-
-  "celebrity-style/weddings":
-    "Explore celebrity wedding news, bridal style, engagement stories, ceremonies and luxury wedding trends.",
 
   culture:
     "Discover culture news, celebrity stories, fashion, entertainment and trends shaping contemporary culture.",
@@ -66,8 +48,8 @@ export async function generateMetadata({ params }) {
     return {};
   }
 
-  const categoryName = categoryNames[normalizedCategory];
-  const description = categoryDescriptions[normalizedCategory];
+  const categoryName = getCategoryLabel(normalizedCategory);
+  const description = subcategories[normalizedCategory]?.description ?? categoryDescriptions[normalizedCategory];
   const canonicalUrl = `${SITE_URL}/${normalizedCategory}`;
   const image = `${SITE_URL}/glam_gaze.png`;
 
@@ -126,13 +108,13 @@ export default async function Category({ params }) {
     return notFound();
   }
 
-  const categoryName = categoryNames[normalizedCategory];
-  const description = categoryDescriptions[normalizedCategory];
+  const categoryName = getCategoryLabel(normalizedCategory);
+  const description = subcategories[normalizedCategory]?.description ?? categoryDescriptions[normalizedCategory];
   const canonicalUrl = `${SITE_URL}/${normalizedCategory}`;
 
-  const isCelebrityStyle = normalizedCategory === "celebrity-style";
   const isWeddings = normalizedCategory === "celebrity-style/weddings";
   const parentCategory = getParentCategory(normalizedCategory);
+  const childCategories = getChildCategories(normalizedCategory);
 
   const filteredArticles = data.articles
     .filter(
@@ -254,15 +236,14 @@ export default async function Category({ params }) {
         <p className="max-w-2xl mx-auto text-gray-600 text-sm sm:text-base mt-3">
           {description}
         </p>
-        {normalizedCategory === "culture" && (
-          <Link href="/culture/youth-culture" className="mt-4 inline-block text-sm font-medium underline underline-offset-4">
-            {YOUTH_CULTURE_LABEL}
-          </Link>
-        )}
-        {isCelebrityStyle && (
-          <Link href="/celebrity-style/weddings" className="mt-4 inline-block text-sm font-medium underline underline-offset-4">
-            {CELEBRITY_WEDDINGS_LABEL}
-          </Link>
+        {childCategories.length > 0 && (
+          <nav aria-label={`${categoryName} subcategories`} className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2">
+            {childCategories.map((path) => (
+              <Link key={path} href={`/${path}`} className="text-sm font-medium underline underline-offset-4">
+                {getCategoryLabel(path)}
+              </Link>
+            ))}
+          </nav>
         )}
         {parentCategory && (
           <Link href={`/${parentCategory}`} className="mt-4 inline-block text-sm font-medium underline underline-offset-4">
@@ -271,9 +252,10 @@ export default async function Category({ params }) {
         )}
       </div>
 
-      <HomeGridCategory articles={articles} />
-      <CelebrityStyleSection title="LATEST STORIES" articles={celebrity} />
-      {latest.length >= 6 && <ReadMore articles={latest} />}
+      {articles.length >= 5 && <HomeGridCategory articles={articles} />}
+      {articles.length < 5 && <CelebrityStyleSection title="LATEST STORIES" articles={articles} />}
+      {celebrity.length > 0 && <CelebrityStyleSection title="LATEST STORIES" articles={celebrity} />}
+      {latest.length > 0 && <ReadMore articles={latest} />}
     </div>
   );
 }

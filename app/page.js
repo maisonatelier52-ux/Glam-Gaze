@@ -1,5 +1,5 @@
 import CelebrityStyleSection from "./component/CelebrityStyle";
-import { CELEBRITY_STYLE_LABEL, FASHION_BUSINESS_LABEL } from "@/app/category-labels";
+import { CELEBRITY_STYLE_LABEL, FASHION_BUSINESS_LABEL, getParentCategory } from "@/app/category-labels";
 import HomeGrid from "./component/HomeGrid";
 import MustRead from "./component/MustRead";
 import OscarsSection from "./component/OscarSection";
@@ -90,22 +90,23 @@ export default function Home() {
   };
 
   const homeGrid = getArticles(() => true, 7);
+  const section = (article) => getParentCategory(article.category) || article.category;
   const fashionStyle = getArticles(
-    (a) => ["fashion", "beauty-and-style"].includes(a.category),
+    (a) => ["fashion", "beauty-and-style"].includes(section(a)),
     4
   );
   const celebrity = getArticles(
-    (a) => a.category === "celebrity-style" || a.category === "celebrity-style/weddings",
+    (a) => section(a) === "celebrity-style",
     4
   );
   const trendingNow = getArticles(() => true, 6);
   const mustRead = getArticles(() => true, 3);
   const businessSection = getArticles(
-    (a) => a.category === "fashion-business",
+    (a) => section(a) === "fashion-business",
     6
   );
   const cultureLiving = getArticles(
-    (a) => ["culture", "culture/youth-culture", "living"].includes(a.category),
+    (a) => ["culture", "living"].includes(section(a)),
     4
   );
   const moreStories = getArticles(() => true, 9);

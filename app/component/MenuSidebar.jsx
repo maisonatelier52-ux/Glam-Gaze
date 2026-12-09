@@ -1,30 +1,22 @@
 "use client";
 import { useState } from "react";
-import { BEAUTY_AND_STYLE_LABEL, CELEBRITY_STYLE_LABEL, CELEBRITY_WEDDINGS_LABEL, FASHION_BUSINESS_LABEL, YOUTH_CULTURE_LABEL } from "@/app/category-labels";
+import { getCategoryLabel, getChildCategories } from "@/app/category-labels";
 import Link from "next/link";
 import { FiX, FiChevronDown } from "react-icons/fi";
 import { FaTwitter, FaInstagram, FaTiktok, FaMedium } from "react-icons/fa";
 
 const menuItems = [
   { name: "Home", link: "/" },
-  { name: "Fashion", link: "/fashion" },
-  {
-    name: CELEBRITY_STYLE_LABEL,
+  ...["fashion", "celebrity-style", "beauty-and-style", "fashion-business", "culture", "living"].map((category) => ({
+    name: getCategoryLabel(category),
     children: [
-      { name: "All Celebrity Style", link: "/celebrity-style" },
-      { name: CELEBRITY_WEDDINGS_LABEL, link: "/celebrity-style/weddings" },
+      { name: `All ${getCategoryLabel(category)}`, link: `/${category}` },
+      ...getChildCategories(category).map((path) => ({
+        name: getCategoryLabel(path),
+        link: `/${path}`,
+      })),
     ],
-  },
-  { name: BEAUTY_AND_STYLE_LABEL, link: "/beauty-and-style" },
-  { name: FASHION_BUSINESS_LABEL, link: "/fashion-business" },
-  {
-    name: "Culture",
-    children: [
-      { name: "All Culture", link: "/culture" },
-      { name: YOUTH_CULTURE_LABEL, link: "/culture/youth-culture" },
-    ],
-  },
-  { name: "Living", link: "/living" },
+  })),
   { name: "About", link: "/about" },
 ];
 

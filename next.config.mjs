@@ -1,7 +1,30 @@
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { articles } = require("./data/data.json");
+const categoryHistory = require("./data/article-category-history.json");
+const categoryAliases = {
+  "beauty-and-style": ["style"],
+  "celebrity-style": ["celebrity", "actress"],
+  "fashion-business": ["business"],
+};
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
+    const articleRedirects = articles.flatMap(({ category, slug }) => {
+      const previousCategory = categoryHistory[slug];
+      if (!previousCategory || previousCategory === category) return [];
+
+      return [previousCategory, ...(categoryAliases[previousCategory] ?? []), "news"].map((sourceCategory) => ({
+        source: `/${sourceCategory}/${slug}`,
+        destination: `/${category}/${slug}`,
+        permanent: true,
+      }));
+    });
+
     return [
+      ...articleRedirects,
       {
         source: "/:category/isabela-herrera-wedding/:path*",
         destination: "/celebrity-style/weddings/isabela-herrera-wedding/:path*",

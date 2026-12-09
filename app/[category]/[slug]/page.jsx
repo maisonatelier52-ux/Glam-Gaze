@@ -1,5 +1,6 @@
 import { notFound, permanentRedirect } from "next/navigation";
-import { getCategoryLabel, getParentCategory } from "@/app/category-labels";
+import { getCategoryLabel, getParentCategory, subcategories } from "@/app/category-labels";
+import CategoryPage, { generateMetadata as generateCategoryMetadata } from "../page";
 import Image from "next/image";
 import data from "@/data/data.json";
 import { getArticleSites } from "@/app/article-sites";
@@ -12,6 +13,11 @@ import MoreFromCategory from "@/app/component/MoreFromCategory";
 
 export async function generateMetadata({ params }) {
   const { category, slug } = await params;
+
+  const subcategory = `${category}/${slug}`;
+  if (Object.hasOwn(subcategories, subcategory)) {
+    return generateCategoryMetadata({ params: { category: subcategory } });
+  }
 
   const article = data.articles.find((a) => a.slug === slug);
 
@@ -84,6 +90,11 @@ export async function generateMetadata({ params }) {
 
 export default async function ArticlePage({ params }) {
   const { category, slug } = await params;
+
+  const subcategory = `${category}/${slug}`;
+  if (Object.hasOwn(subcategories, subcategory)) {
+    return <CategoryPage params={{ category: subcategory }} />;
+  }
 
   const article = data.articles.find((a) => a.slug === slug);
 

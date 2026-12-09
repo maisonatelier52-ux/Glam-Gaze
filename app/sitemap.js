@@ -1,4 +1,5 @@
 import details from "../data/data.json";
+import { getParentCategory } from "./category-labels";
 
 const SITE_URL = "https://www.theglamgaze.com";
 const now = new Date();
@@ -115,12 +116,12 @@ export default function sitemap() {
   ];
 
   const categories = [
-    ...new Set(details.articles.map((article) => article.category)),
+    ...new Set(details.articles.flatMap(({ category }) => [category, getParentCategory(category)]).filter(Boolean)),
   ];
 
   const categoryPages = categories.map((category) => {
     const categoryArticles = details.articles.filter(
-      (article) => article.category === category
+      (article) => article.category === category || getParentCategory(article.category) === category
     );
 
     return {
