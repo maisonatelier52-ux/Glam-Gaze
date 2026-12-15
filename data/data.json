@@ -137,6 +137,42 @@
   ],
   "articles": [
     {
+      "slug": "sophie-turner-louis-vuitton-hong-kong-cruise-2027-diary",
+      "sources": [
+        {
+          "title": "Vogue’s interview and Hong Kong photo diary with Sophie Turner",
+          "url": "https://www.vogue.com/slideshow/sophie-turner-louis-vuitton-the-place-hong-kong-diary"
+        },
+        {
+          "title": "Louis Vuitton’s guide to LV The Place Hong Kong",
+          "url": "https://us.louisvuitton.com/eng-us/magazine/articles/lv-the-place-hong-kong-k11-musea"
+        },
+        {
+          "title": "K11 MUSEA’s opening announcement for LV The Place",
+          "url": "https://www.k11musea.com/happenings/lv-the-place-opens-on-12-dec-at-k11-musea/"
+        },
+        {
+          "title": "Red Carpet Fashion Awards’ coverage of Turner’s Cruise 2027 outfit",
+          "url": "https://www.redcarpet-fashionawards.com/2026/12/13/celebrities-at-louis-vuittons-visionary-journeys-hong-kong-unveiling/"
+        }
+      ],
+      "title": "Sophie Turner’s Hong Kong Trip, From a Cropped Tuxedo to a Trunk Pin",
+      "excerpt": "The actor paired tuxedo tailoring with ribbed shorts for Louis Vuitton’s Hong Kong opening and tried her hand at one detail of trunkmaking.",
+      "content_section_1": "<p>Sophie Turner’s tuxedo jacket ended where a conventional one would just be getting started. Cropped above the hips, it left room for a sculptural miniskirt and ribbed knit shorts, all from Nicolas Ghesquière’s Louis Vuitton Cruise 2027 collection. Keeping the look mostly black made the different shapes easier to pick out. The jacket gave it a sharp top line while the knit softened the layers below.</p><p>Turner wore the look for Louis Vuitton’s opening celebrations at K11 MUSEA in Hong Kong. She was among the early guests at the <em>Visionary Journeys</em> exhibition, alongside Léa Seydoux and BTS’s j-hope. In her diary for Vogue, Turner said she had packed just two outfits for the 48-hour trip. Her luggage had more history than the eveningwear: a well-travelled trunk and a Speedy marked with stickers from past trips.</p>",
+      "content_section_2": "<h2>One pin at a time</h2><p>The exhibition took an object she knew from travelling and put it at a different scale. Trunks lined the ceiling of an LED tunnel, and at the evening celebration drones traced the shape of a trunk over Victoria Harbour. The most telling picture in Turner’s diary was smaller. She got to try putting a single pin into a trunk herself and told Vogue she felt the pressure of getting it right.</p><p>The ceiling and the drone show both turn a piece of luggage into a silhouette you can recognise from a distance. Turner’s turn at the workbench brings it back down to the size of a hand. For all the technology involved in putting the trunk in the sky, the detail she helped put in place was one you could almost miss.</p>",
+      "image": "/sophie-turner-louis-vuitton-cruise-2027-hong-kong.webp",
+      "image1": "/sophie-turner-louis-vuitton-cropped-tuxedo-miniskirt-detail.webp",
+      "category": "celebrity-style",
+      "authorId": 5,
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T09:51:36Z",
+      "editorial": {
+        "format": "feature",
+        "evidence": "analysis",
+        "contribution": "Breaks down how the cropped jacket, skirt and knit shorts shape Turner’s evening look, and compares the exhibition’s trunk displays and harbour spectacle with her hands-on trunkmaking detail."
+      }
+    },
+    {
       "slug": "fashion-marketing-2026-micro-dramas-hand-drawn-campaigns",
       "sources": [
         {
@@ -515,6 +551,38 @@
       "date": "2026-12-14",
       "authorId": 1
     },
+    {
+      "slug": "maison-de-sabre-gemstone-mini-palais-invitation-only",
+      "sources": [
+        {
+          "title": "FashionUnited’s report on the Gemstone Edition Mini Palais",
+          "url": "https://fashionunited.com/news/fashion/maison-de-sabre-unveils-15-900-dollar-invitation-only-handbag/2026121476258"
+        },
+        {
+          "title": "FashionUnited Ireland’s coverage of the invitation-only release",
+          "url": "https://fashionunited.ie/news/fashion/maison-de-sabre-unveils-15-900-dollar-invitation-only-handbag/20261214584677"
+        },
+        {
+          "title": "Maison de Sabré’s official Daisy Yellow listing",
+          "url": "https://us.maisondesabre.com/products/the-gemstone-edition-mini-palais-daisy-yellow"
+        }
+      ],
+      "title": "Maison de Sabré Sets 173 Gemstones Into Its $15,900 Mini Palais",
+      "excerpt": "The Australian accessories label made four versions of its Gemstone Edition Mini Palais, each offered by invitation.",
+      "content_section_1": "<p>On the Gemstone Edition Mini Palais, the places you’d usually look for a clasp or a buckle are where the colour starts. Maison de Sabré set 173 sapphires, rubies and tsavorites into the hardware on each bag, including the signature belt buckles and the link where a charm would hang. The bag costs US$15,900, and the Australian label made only four.</p><p>Each version has its own three-colour combination, sold under the names Grasshopper Green, Espresso Brown, Robin Blue and Daisy Yellow. The calf leather body and suede lining keep the bag recognisably a Mini Palais. Most of what makes this edition different fits into the hardware.</p>",
+      "content_section_2": "<h2>A closer look at the settings</h2><p>Artisans in Turin made the hardware by hand. The individual stones are less than two millimetres across, so the effect comes from many tiny points of colour. On Daisy Yellow, the one listed on the brand’s US site, they add up to 4.06 carats.</p><p>The product page asks shoppers to request an invitation. With a single bag in each colour combination, the decision starts with which version you’d want to see up close.</p>",
+      "image": "/maison-de-sabre-gemstone-mini-palais-four-editions.webp",
+      "image1": "/maison-de-sabre-mini-palais-daisy-yellow-handbag.webp",
+      "category": "fashion/designers",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T11:21:48+05:30",
+      "editorial": {
+        "format": "feature",
+        "evidence": "analysis",
+        "contribution": "The story explains how the gemstone settings change the Mini Palais buckles and charm link while preserving the familiar leather body."
+      },
+      "authorId": 1
+    },
 
 
     {
@@ -676,6 +744,37 @@
       "image": "/huishan-zhang-pre-fall-2027-removable-corsage-dress.webp",
       "category": "fashion/runway",
       "date": "2026-12-14",
+      "authorId": 1
+    },
+    {
+      "slug": "peta-fashion-awards-2026-stella-mccartney-bottega-westwood",
+      "sources": [
+        {
+          "title": "FashionUnited’s report on the 2026 PETA Fashion Awards",
+          "url": "https://fashionunited.com/news/fashion/stella-mccartney-bottega-veneta-and-vivienne-westwood-named-as-winners-of-peta-fashion-awards/2026121476298"
+        },
+        {
+          "title": "PETA UK’s official list of winners",
+          "url": "https://www.peta.org.uk/lifestyle/peta-fashion-awards-2026/"
+        },
+        {
+          "title": "Stella McCartney’s Summer 2027 runway notes",
+          "url": "https://www.stellamccartney.com/mt/en/summer2027runwayshow.html"
+        }
+      ],
+      "title": "PETA’s Fashion Awards Put the Materials on the Runway in Focus",
+      "excerpt": "Stella McCartney’s ocean-themed show, Bottega Veneta’s mycelium weave and Vivienne Westwood’s plant-based feathers earned 2026 awards.",
+      "content_section_1": "<p>A woven Bottega Veneta bag and a feathered Vivienne Westwood look have something in common this year. Both kept a familiar fashion texture while changing what it was made from. PETA recognised those experiments at its 2026 Fashion Awards, alongside Stella McCartney’s ocean-themed runway show.</p><p>McCartney took Best Catwalk Collection for <em>Sea Life, Not Sea Food</em>, her Summer 2027 presentation at Paris Fashion Week. The clothes translated the underwater theme into flowing silhouettes, shaped knitwear and sea-life motifs. PETA highlighted that the collection went down the runway without fur, animal leather, feathers or wool.</p>",
+      "content_section_2": "<h2>What the weave and the feathers are made of</h2><p>Bottega Veneta won the accessories award for pieces made with Ephea, a material developed by Italian company SQIM using mycelium, the network of threads that fungi grow. The house worked it into its interlaced Intrecciato pattern. That familiar weave gives you a way to see how an unfamiliar material behaves in a recognisable design.</p><p>At Vivienne Westwood, the material had a different job. Plant-based Fevvers trim gave looks from its Spring/Summer 2027 collection the lift and flutter you’d expect from feathers, earning the label the Best Vegan Feathers award. The weave and the trim show how much a material has to do once it leaves the sample book. One has to hold a weave. The other has to move.</p>",
+      "image": "/stella-mccartney-sea-life-summer-2027-peta-fashion-awards.webp",
+      "category": "fashion/runway",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T11:21:48+05:30",
+      "editorial": {
+        "format": "feature",
+        "evidence": "analysis",
+        "contribution": "The story compares how Bottega Veneta uses mycelium to hold a weave and Vivienne Westwood uses plant-based trim to recreate the movement of feathers."
+      },
       "authorId": 1
     },
 
@@ -2325,6 +2424,37 @@
       "date": "2026-12-12",
       "authorId": 4
     },
+    {
+      "slug": "gen-z-millennials-secondhand-christmas-gifts-2026",
+      "sources": [
+        {
+          "title": "FashionUnited’s story on secondhand Christmas shopping",
+          "url": "https://fashionunited.com/news/business/why-gen-z-and-millennials-are-choosing-pre-loved-gifts-this-christmas/2026121576282"
+        },
+        {
+          "title": "ThredUp’s 2026 Holiday Resale Report with GlobalData",
+          "url": "https://ir.thredup.com/static-files/f2335be0-1879-406e-a5cd-58f4259db168#page=2"
+        },
+        {
+          "title": "Vinted and YouGov’s 2026 festive shopping research",
+          "url": "https://company.vinted.com/newsroom/festive-season-2026"
+        }
+      ],
+      "title": "Why Younger Shoppers Are Wrapping Secondhand Gifts This Christmas",
+      "excerpt": "Holiday resale surveys show that younger shoppers see secondhand as a way to stretch their budgets and find gifts that feel specific to the recipient.",
+      "content_section_1": "<p>Finding the scarf your sister used to borrow or the bag a friend missed the first time around takes some digging. That search helps explain why secondhand is becoming part of Christmas shopping for younger buyers. A resale listing can turn up a colour that disappeared years ago or a better version of something you could afford new.</p><p>For ThredUp’s 2026 Holiday Resale Report, GlobalData surveyed 2,123 US adults in September. Among people planning to shop secondhand this season, respondents expected to put an average of 37% of their holiday gift budget toward used items. The figure rose to 43% for Gen Z and 45% for millennials. The survey measured what shoppers planned to spend, so the final share will depend on what they find and buy.</p>",
+      "content_section_2": "<h2>What people want to unwrap</h2><p>The same survey gave respondents a choice between a distinctive secondhand item in excellent condition and a mass-produced new equivalent. More than half chose the secondhand option, including 69% of millennials. Vinted’s separate research with YouGov found that 41% of Gen Z respondents in the UK planned to buy a secondhand gift this season, compared with 48% in France and 40% in the US.</p><p>That puts a few practical details at the centre of holiday resale. If you’re buying a jacket for someone else, a photo of the cuffs and the actual measurements may matter more than the size on the label. Clear condition notes and an arrival date you can plan around make it easier to buy with someone else in mind, especially when the piece comes from an individual seller. A good find has to survive the trip from the listing to the wrapping paper.</p>",
+      "image": "/secondhand-christmas-gifts-2026-wrapped-vintage-finds.webp",
+      "category": "fashion-business/retail",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T11:21:48+05:30",
+      "editorial": {
+        "format": "feature",
+        "evidence": "data",
+        "contribution": "The story compares planned resale budgets across generations and examines how Gen Z gift shopping intentions vary across three countries."
+      },
+      "authorId": 4
+    },
 
 
 
@@ -3818,6 +3948,38 @@
       "date": "2026-12-09",
       "authorId": 2
     },
+    {
+      "slug": "g2-esports-one-piece-elbaph-streetwear-second-capsule",
+      "sources": [
+        {
+          "title": "FashionUnited’s coverage of the second G2 and One Piece capsule",
+          "url": "https://fashionunited.com/news/fashion/g2-esports-and-one-piece-partner-for-second-collaborative-streetwear-capsule/2026121576311"
+        },
+        {
+          "title": "G2’s official One Piece collection and garment details",
+          "url": "https://g2esports.com/pages/onepiece"
+        },
+        {
+          "title": "G2’s Elbaph capsule announcement via Games Press",
+          "url": "https://www.gamespress.com/G2-and-ONE-PIECE-return-with-second-streetwear-collection-inspired-by-"
+        }
+      ],
+      "title": "G2’s Second One Piece Drop Lets Fans Wear the Details",
+      "excerpt": "The Elbaph Arc inspires a reversible teddy jacket, a hoodie with Luffy’s scar and a new run of graphic tees.",
+      "content_section_1": "<p>The best clue that G2’s new streetwear drop is for <em>One Piece</em> fans sits across a zipper. A raw-edged appliqué recreates Luffy’s chest scar on one of the hoodies, turning a detail a fan would recognise into part of the garment’s construction. The €120 reversible teddy jacket takes a quieter approach on one side. Its patterned sherpa flips to black nylon, so the wearer can decide how much of the reference to show.</p><p>The limited capsule, G2 Esports’ second with the anime franchise, launched on G2’s online store on December 14. This time the designers borrowed from the Elbaph Arc, with its giants and Viking-inspired imagery.</p>",
+      "content_section_2": "<h2>How much of the story to wear</h2><p>The €50 Viking, Loki and Runic tees put the references out in the open. Socks and a keychain give fans a smaller way into the collection, with the keychain listed at €8 in G2’s store. G2 said 60% of buyers from the first drop were new to its store, a clue to why it’s worth giving the anime details this much room. A fan who has never followed an esports team can still recognise the scar on that hoodie.</p>",
+      "image": "/g2-esports-one-piece-elbaph-streetwear-capsule.webp",
+      "image1": "/g2-one-piece-luffy-scar-applique-zip-hoodie.webp",
+      "category": "culture/youth-culture",
+      "authorId": 2,
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T08:41:09Z",
+      "editorial": {
+        "format": "feature",
+        "evidence": "analysis",
+        "contribution": "Compares the hoodie, reversible jacket and graphic tees to explain how the collection lets fans choose how prominently they wear the anime references."
+      }
+    },
 
 
 
@@ -4542,6 +4704,39 @@
       "category": "culture/art-and-entertainment",
       "date": "2026-12-10",
       "authorId": 6
+    },
+    {
+      "slug": "smith-watt-steakhouse-irving-plaza-jagger-springsteen-patti-smith",
+      "sources": [
+        {
+          "title": "Vogue’s eyewitness account of the Irving Plaza concert",
+          "url": "https://www.vogue.com/article/chad-smith-andrew-watt-mick-jagger-bruce-springsteen-patti-smith-irving-plaza"
+        },
+        {
+          "title": "JamBase’s concert coverage and setlist",
+          "url": "https://www.jambase.com/article/mick-jagger-bruce-springsteen-trey-anastasio-smith-watt-steakhouse"
+        },
+        {
+          "title": "Louder’s Irving Plaza concert gallery and setlist",
+          "url": "https://www.loudersound.com/bands-artists/gallery-smith-and-watt-steakhouse-new-york"
+        }
+      ],
+      "title": "At Irving Plaza, Jagger and Springsteen Passed the Mic",
+      "excerpt": "A December 12 club set led by Chad Smith and Andrew Watt moved from classic rock covers to duets with Mick Jagger and Patti Smith.",
+      "content_section_1": "<p>Mick Jagger was midway through “Beast of Burden” when he brought Bruce Springsteen onstage at Irving Plaza. They traded lines, and Springsteen stayed for “Sympathy for the Devil,” where he joined Michael Stipe and Susan Tedeschi on backing vocals. Each guest changed the sound of the band a little before making room for the next.</p><p>That was the shape of the December 12 show in New York. Drummer Chad Smith and producer and guitarist Andrew Watt opened their Smith &amp; Watt Steakhouse set with songs by the Who, the Beatles and Black Sabbath. Charlotte Lawrence sang “Zombie,” and the guitars multiplied when Trey Anastasio and Derek Trucks joined in. By the time Stipe sang R.E.M.’s “The One I Love,” the band had moved through several versions of itself.</p>",
+      "content_section_2": "<h2>When the room became part of the set</h2><p>After the Stones stretch, Patti Smith joined Springsteen for “Because the Night,” a song they co-wrote. Stipe came back in on backing vocals. The handoff worked because the same band could go from playing someone else’s song to giving its writers the stage.</p><p>Springsteen closed with “Tenth Avenue Freeze-Out” and sang part of it from the balcony. After a night of guests walking onto the stage, the last surprise was where the singer ended up. The club was small enough for that change of position to change the show.</p>",
+      "image": "/smith-watt-steakhouse-irving-plaza-jagger-springsteen.webp",
+      "image1": "/chad-smith-andrew-watt-irving-plaza-house-band.webp",
+      "image2": "/patti-smith-bruce-springsteen-because-the-night-irving-plaza.webp",
+      "category": "culture/art-and-entertainment",
+      "authorId": 6,
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T08:41:09Z",
+      "editorial": {
+        "format": "feature",
+        "evidence": "analysis",
+        "contribution": "Reads the verified setlist as a series of musical handoffs, tracing how guests moved between lead and supporting roles before the balcony finale."
+      }
     },
     {
         "slug": "f1-academy-sephora-victory-lap-womens-motorsport-2026",
