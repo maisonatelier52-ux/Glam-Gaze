@@ -1,3 +1,4 @@
+import { publisher } from "@/app/publication.mjs";
 import Link from "next/link";
 import { FaEnvelope } from "react-icons/fa";
 
@@ -52,12 +53,7 @@ const jsonLd = {
   description:
     "Read the Terms and Conditions governing the use of GLAM GAZE, including intellectual property, user submissions, liability limitations, and website usage rules.",
   url: "https://www.theglamgaze.com/terms-and-conditions",
-  publisher: {
-    "@type": "Organization",
-    name: "GLAM GAZE",
-    url: "https://www.theglamgaze.com",
-    email: "editorial@theglamgaze.com",
-  },
+  publisher,
 };
 
 export default function TermsAndConditions() {

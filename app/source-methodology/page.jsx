@@ -1,3 +1,4 @@
+import { publisher } from "@/app/publication.mjs";
 const SITE_URL = "https://www.theglamgaze.com";
 const PAGE_URL = `${SITE_URL}/source-methodology`;
 const SITE_NAME = "Glam Gaze";
@@ -65,12 +66,12 @@ export default function SourceMethodology() {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://glamgaze.com/source-methodology#webpage",
-        "url": "https://glamgaze.com/source-methodology",
+        "@id": "https://www.theglamgaze.com/source-methodology#webpage",
+        "url": "https://www.theglamgaze.com/source-methodology",
         "name": "Source Methodology — GLAM GAZE",
         "description": "Learn how GLAM GAZE researches, verifies, fact-checks and evaluates sources before publishing stories.",
         "isPartOf": {
-          "@id": "https://glamgaze.com/#website",
+          "@id": "https://www.theglamgaze.com/#website",
         },
         "breadcrumb": {
           "@type": "BreadcrumbList",
@@ -79,74 +80,38 @@ export default function SourceMethodology() {
               "@type": "ListItem",
               "position": 1,
               "name": "Home",
-              "item": "https://glamgaze.com",
+              "item": "https://www.theglamgaze.com",
             },
             {
               "@type": "ListItem",
               "position": 2,
               "name": "Source Methodology",
-              "item": "https://glamgaze.com/source-methodology",
+              "item": "https://www.theglamgaze.com/source-methodology",
             },
           ],
         },
         "inLanguage": "en-US",
-        "dateModified": new Date().toISOString().split("T")[0],
       },
       {
         "@type": "WebSite",
-        "@id": "https://glamgaze.com/#website",
-        "url": "https://glamgaze.com",
+        "@id": "https://www.theglamgaze.com/#website",
+        "url": "https://www.theglamgaze.com",
         "name": "GLAM GAZE",
         "description": "Fashion journalism and reporting built on evidence, verification and accountability.",
         "publisher": {
-          "@id": "https://glamgaze.com/#organization",
+          "@id": "https://www.theglamgaze.com/#organization",
         },
         "potentialAction": {
           "@type": "SearchAction",
           "target": {
             "@type": "EntryPoint",
-            "urlTemplate": "https://glamgaze.com/search?q={search_term_string}",
+            "urlTemplate": "https://www.theglamgaze.com/search?q={search_term_string}",
           },
           "query-input": "required name=search_term_string",
         },
         "inLanguage": "en-US",
       },
-      {
-        "@type": "Organization",
-        "@id": "https://glamgaze.com/#organization",
-        "name": "GLAM GAZE",
-        "url": "https://glamgaze.com",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://glamgaze.com/glam_gaze.png",
-          "width": 200,
-          "height": 60,
-        },
-        "sameAs": [
-          "https://www.instagram.com/glamgaze",
-          "https://www.twitter.com/glamgaze",
-          "https://www.facebook.com/glamgaze",
-        ],
-      },
-      {
-        "@type": "NewsMediaOrganization",
-        "@id": "https://glamgaze.com/#newsmediaorg",
-        "name": "GLAM GAZE",
-        "url": "https://glamgaze.com",
-        "foundingDate": "2020",
-        "description": "GLAM GAZE is a fashion journalism outlet committed to credible, fact-checked, and thoroughly sourced reporting.",
-        "masthead": "https://glamgaze.com/about",
-        "verificationFactCheckingPolicy": "https://glamgaze.com/source-methodology",
-        "actionableFeedbackPolicy": "https://glamgaze.com/contact",
-        "correctionsPolicy": "https://glamgaze.com/corrections",
-        "ethicsPolicy": "https://glamgaze.com/ethics",
-        "missionCoveragePrioritiesPolicy": "https://glamgaze.com/about",
-        "noBylinesPolicy": "https://glamgaze.com/about",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://glamgaze.com/glam_gaze.png",
-        },
-      },
+      publisher,
     ],
   };
 

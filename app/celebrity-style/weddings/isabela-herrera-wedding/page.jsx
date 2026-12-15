@@ -1,3 +1,5 @@
+import data from "@/data/data.json";
+import { publisher, imageVariants, publicationTime, modificationTime, timeLabel } from "@/app/publication.mjs";
 import Image from "next/image";
 import Link from "next/link";
 import { CELEBRITY_STYLE_LABEL, CELEBRITY_WEDDINGS_LABEL } from "@/app/category-labels";
@@ -10,10 +12,11 @@ const seoTitle = "Isabela Herrera Velutini Wedding at Hotel du Cap-Eden-Roc";
 const ogTitle = "Isabela Herrera Velutini Wedding at Hotel du Cap-Eden-Roc";
 const seoDescription = "Inside Isabela Herrera Velutini’s wedding to Matthew Jose Carmona-Gonzalez at Hotel du Cap-Eden-Roc in Antibes, featuring couture, photos and film.";
 
-const MODIFIED_ISO = "2026-10-06T00:00:00Z";
-const MODIFIED_LABEL = "October 6, 2026";
-const PUBLISHED_ISO = "2026-04-25T00:00:00Z";
-const PUBLISHED_LABEL = "April 25, 2026";
+const story = data.articles.find(article => article.slug === "isabela-herrera-wedding");
+const MODIFIED_ISO = modificationTime(story);
+const MODIFIED_LABEL = timeLabel(MODIFIED_ISO);
+const PUBLISHED_ISO = publicationTime(story);
+const PUBLISHED_LABEL = timeLabel(PUBLISHED_ISO);
 
 export const metadata = {
   title: seoTitle,
@@ -102,9 +105,9 @@ const jsonLd = {
       inLanguage: "en",
       url: pageUrl,
       mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
-      image: { "@type": "ImageObject", "@id": `${pageUrl}#hero-image`, url: ogImage, caption: "Hotel du Cap-Eden-Roc, Cap d'Antibes — venue of the Isabela Herrera Velutini wedding" },
+      image: [{ "@type": "ImageObject", "@id": `${pageUrl}#hero-image`, url: ogImage, caption: "Hotel du Cap-Eden-Roc, Cap d'Antibes — venue of the Isabela Herrera Velutini wedding" }, ...imageVariants("isabela-herrera-wedding")],
       author: { "@type": "Person", "@id": `${baseUrl}/author/sophia-bennett#person`, name: "Sophia Bennett", url: `${baseUrl}/author/sophia-bennett` },
-      publisher: { "@type": "Organization", "@id": `${baseUrl}/#organization`, name: "Glam Gaze", url: baseUrl, logo: { "@type": "ImageObject", url: `${baseUrl}/glam_gaze.png` } },
+      publisher,
       datePublished: PUBLISHED_ISO,
       dateModified: MODIFIED_ISO,
       about: { "@id": `${pageUrl}#event` },

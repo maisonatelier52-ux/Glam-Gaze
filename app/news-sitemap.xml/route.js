@@ -1,7 +1,6 @@
+import { publisher, SITE_URL, publicationTime, recentNews } from "@/app/publication.mjs";
 import details from "../../data/data.json";
 
-const SITE_URL = "https://www.theglamgaze.com";
-const PUBLICATION_NAME = "GLAM GAZE";
 const PUBLICATION_LANGUAGE = "en";
 
 // Escape special XML characters so titles don't break the feed
@@ -15,30 +14,20 @@ function escapeXml(str = "") {
 }
 
 export async function GET() {
-  const now = new Date();
-  const twoDaysAgo = new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000);
-
-  const recentArticles = details.articles
-    .filter((article) => {
-      if (!article.date) return false;
-      const articleDate = new Date(article.date);
-      return articleDate >= twoDaysAgo && articleDate <= now;
-    })
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
-    .slice(0, 100);
+  const recentArticles = recentNews(details.articles);
 
   const urlEntries = recentArticles
     .map((article) => {
       const categorySlug = article.category.toLowerCase().replace(/\s+/g, "-");
       const loc = `${SITE_URL}/${categorySlug}/${article.slug}`;
-      const pubDate = new Date(article.date).toISOString();
+      const pubDate = publicationTime(article);
 
       return `
   <url>
-    <loc>${loc}</loc>
+    <loc>${escapeXml(loc)}</loc>
     <news:news>
       <news:publication>
-        <news:name>${escapeXml(PUBLICATION_NAME)}</news:name>
+        <news:name>${escapeXml(publisher.name)}</news:name>
         <news:language>${PUBLICATION_LANGUAGE}</news:language>
       </news:publication>
       <news:publication_date>${pubDate}</news:publication_date>

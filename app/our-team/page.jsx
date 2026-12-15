@@ -1,3 +1,4 @@
+import { publisher } from "@/app/publication.mjs";
 import Link from "next/link";
 import Image from "next/image";
 import { FiArrowRight } from "react-icons/fi";
@@ -88,16 +89,7 @@ const jsonLd = {
       "inLanguage": "en-US",
     },
     {
-      "@type": "Organization",
-      "@id": "https://www.theglamgaze.com/#organization",
-      "name": "Glam Gaze",
-      "url": "https://www.theglamgaze.com",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.theglamgaze.com/glam_gaze.png",
-        "width": 200,
-        "height": 60,
-      },
+      ...publisher,
       "sameAs": [
         "https://www.instagram.com/theglamgaze",
         "https://www.twitter.com/theglamgaze",

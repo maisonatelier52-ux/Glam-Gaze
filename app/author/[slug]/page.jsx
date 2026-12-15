@@ -1,3 +1,4 @@
+import { publisher } from "@/app/publication.mjs";
 import { notFound } from "next/navigation";
 import { getCategoryLabel } from "@/app/category-labels";
 import Image from "next/image";
@@ -88,11 +89,7 @@ export default async function AuthorPage({ params }) {
     ...(confirmedSocialProfiles.length > 0 && {
       sameAs: confirmedSocialProfiles,
     }),
-    worksFor: {
-      "@type": "Organization",
-      name: "GLAM GAZE",
-      url: SITE_URL,
-    },
+    worksFor: publisher,
   };
 
   return (

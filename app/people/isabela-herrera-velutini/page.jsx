@@ -1,3 +1,4 @@
+import { publisher, imageVariants, timeLabel, profilePublishedAt } from "@/app/publication.mjs";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -13,8 +14,8 @@ const WEDDING_URL = `${SITE_URL}/celebrity-style/weddings/isabela-herrera-weddin
 const TITLE = "Isabela Herrera Velutini: Banvelca Leadership, Family Legacy and Wedding";
 const DESCRIPTION = "Explore Isabela Herrera Velutini's Banvelca leadership, finance education, family banking legacy and April 2026 marriage to Matthew Jose Carmona-Gonzalez in Antibes, France.";
 
-const PUBLISHED_ISO = "2026-10-09";
-const PUBLISHED_LABEL = "October 9, 2026";
+const PUBLISHED_ISO = profilePublishedAt;
+const PUBLISHED_LABEL = timeLabel(PUBLISHED_ISO);
 const AUTHOR_SLUG = "sophia-bennett";
 
 const ARTICLE_IMAGES = [
@@ -162,19 +163,14 @@ function ArticleSection({ title, children }) {
 }
 
 
-const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+const ORGANIZATION_ID = publisher["@id"];
 const PERSON_ID = `${PAGE_URL}#person`;
 const ARTICLE_ID = `${PAGE_URL}#article`;
 
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": ORGANIZATION_ID,
-      name: "The Glam Gaze",
-      url: SITE_URL,
-    },
+    publisher,
     {
       "@type": "Person",
       "@id": PERSON_ID,
@@ -215,9 +211,7 @@ const structuredData = {
       mainEntityOfPage: {
         "@id": `${PAGE_URL}#profilepage`,
       },
-      image: ARTICLE_IMAGES.map(
-        (item) => `${SITE_URL}${item.src}`
-      ),
+      image: [...imageVariants("isabela-herrera-velutini"), ...ARTICLE_IMAGES.map(item => SITE_URL + item.src)],
       datePublished: PUBLISHED_ISO,
       author: {
         "@type": "Person",

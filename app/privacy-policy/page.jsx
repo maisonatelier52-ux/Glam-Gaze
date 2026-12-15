@@ -1,3 +1,4 @@
+import { publisher } from "@/app/publication.mjs";
 // SEO Metadata
 export async function generateMetadata() {
   const url = "https://www.theglamgaze.com/privacy-policy";
@@ -51,11 +52,7 @@ export default function PrivacyPolicy() {
     name: "Privacy Policy",
     url: "https://www.theglamgaze.com/privacy-policy",
     description: "Learn how Glam Gaze collects, uses, and protects your personal information.",
-    publisher: {
-      "@type": "Organization",
-      name: "Glam Gaze",
-      url: "https://www.theglamgaze.com",
-    },
+    publisher,
   };
 
   return (

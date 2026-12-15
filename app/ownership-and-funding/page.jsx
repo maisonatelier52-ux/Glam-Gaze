@@ -1,3 +1,4 @@
+import { publisher } from "@/app/publication.mjs";
 import Link from "next/link";
 
 export async function generateMetadata() {
@@ -55,22 +56,8 @@ export default function OwnershipFundingPage() {
     url: "https://www.theglamgaze.com/ownership-and-funding",
     description:
       "Information about GLAM GAZE's ownership, editorial independence, funding model, sponsored content policies, affiliate relationships, and transparency commitments.",
-    publisher: {
-      "@type": "Organization",
-      name: "GLAM GAZE",
-      url: "https://www.theglamgaze.com",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://www.theglamgaze.com/glam_gaze.png",
-      },
-    },
-    mainEntity: {
-      "@type": "Organization",
-      name: "GLAM GAZE",
-      description:
-        "An independent digital publication covering fashion, beauty, culture, lifestyle, celebrity style, and fashion business news.",
-      url: "https://www.theglamgaze.com",
-    },
+    publisher,
+    mainEntity: { "@id": publisher["@id"] },
   };
 
   return (

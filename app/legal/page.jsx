@@ -1,3 +1,4 @@
+import { publisher } from "@/app/publication.mjs";
 import Link from "next/link";
 import { FaEnvelope } from "react-icons/fa";
 
@@ -51,12 +52,7 @@ const jsonLd = {
   name: "Legal Information",
   description: "Learn about GLAM GAZE's legal information, content ownership, editorial content, affiliate disclosures, liability limitations, and website policies.",
   url: "https://www.theglamgaze.com/legal",
-  publisher: {
-    "@type": "Organization",
-    name: "GLAM GAZE",
-    url: "https://www.theglamgaze.com",
-    email: "editorial@theglamgaze.com",
-  },
+  publisher,
 };
 
 export default function LegalInformation() {

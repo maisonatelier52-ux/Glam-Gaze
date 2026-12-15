@@ -1,3 +1,4 @@
+import { publisher } from "@/app/publication.mjs";
 import Link from "next/link";
 import { FaEnvelope } from "react-icons/fa";
 
@@ -86,10 +87,7 @@ const jsonLd = {
       },
     },
     {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: SITE_NAME,
-      url: SITE_URL,
+      ...publisher,
       contactPoint: {
         "@type": "ContactPoint",
         email: "corrections@theglamgaze.com",

@@ -1,3 +1,4 @@
+import { publisher, SITE_URL, publicationTime, modificationTime, timeLabel, imageVariants } from "@/app/publication.mjs";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getCategoryLabel, getParentCategory, subcategories } from "@/app/category-labels";
 import CategoryPage, { generateMetadata as generateCategoryMetadata } from "../page";
@@ -34,8 +35,7 @@ export async function generateMetadata({ params }) {
 
   const author = data.authors.find((a) => a.id === article.authorId);
 
-  const SITE_URL = "https://www.theglamgaze.com";
-  const imageUrl = `${SITE_URL}${article.image}`;    
+  const imageUrl = imageVariants(slug)[0];
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -66,14 +66,14 @@ export async function generateMetadata({ params }) {
       type: "article",
       siteName: "GLAM GAZE",
       locale: "en_US",
-      publishedTime: article.date,
+      publishedTime: publicationTime(article),
       authors: [author?.name || "Unknown"],
-      dateModified: article.date,
+      modifiedTime: modificationTime(article),
       images: [
         {
           url: imageUrl,
           width: 1200,
-          height: 630,
+          height: 675,
           alt: article.title,
         },
       ],
@@ -118,13 +118,12 @@ export default async function ArticlePage({ params }) {
   // Now safe to access author
   const author = data.authors.find((a) => a.id === article.authorId);
 
-  const SITE_URL = "https://www.theglamgaze.com";
   const imageUrl = `${SITE_URL}${article.image}`;
   const parentCategory = getParentCategory(normalizedCategory);
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "NewsArticle",
+    "@type": article.editorial?.format === "feature" ? "Article" : "NewsArticle",
 
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -134,10 +133,10 @@ export default async function ArticlePage({ params }) {
     headline: article.title,
     description: article.excerpt,
 
-    image: [imageUrl],
+    image: [...imageVariants(slug), imageUrl],
 
-    datePublished: article.date,
-    dateModified: article.date,
+    datePublished: publicationTime(article),
+    dateModified: modificationTime(article),
 
     inLanguage: "en",
 
@@ -147,14 +146,7 @@ export default async function ArticlePage({ params }) {
       url: `${SITE_URL}/author/${author?.slug}`,
     },
 
-    publisher: {
-      "@type": "Organization",
-      name: "GLAM GAZE",
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/glam_gaze.png`,
-      },
-    },
+    publisher,
 
     articleSection: getCategoryLabel(article.category),
   };
@@ -220,7 +212,10 @@ export default async function ArticlePage({ params }) {
           
 
           <p className="text-xs text-gray-600 mb-6 uppercase tracking-wide">
-            {article?.date}
+            Published <time dateTime={publicationTime(article)}>{timeLabel(publicationTime(article))}</time>
+            {article.modifiedAt && (
+              <> &middot; Updated <time dateTime={article.modifiedAt}>{timeLabel(article.modifiedAt)}</time></>
+            )}
           </p>
         </div>
 

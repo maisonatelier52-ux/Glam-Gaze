@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { publisher } from "@/app/publication.mjs";
 
 export async function generateMetadata() {
   const url = "https://www.theglamgaze.com/advertising-policy";
@@ -55,22 +55,8 @@ export default function AdvertisingPolicyPage() {
     url: "https://www.theglamgaze.com/advertising-policy",
     description:
       "GLAM GAZE advertising policy outlining sponsored content, affiliate partnerships, editorial independence, advertising standards, and reader transparency.",
-    publisher: {
-      "@type": "Organization",
-      name: "GLAM GAZE",
-      url: "https://www.theglamgaze.com",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://www.theglamgaze.com/glam_gaze.png",
-      },
-    },
-    mainEntity: {
-      "@type": "Organization",
-      name: "GLAM GAZE",
-      description:
-        "Independent digital publication covering fashion, beauty, culture, lifestyle, celebrity style, and fashion business news.",
-      url: "https://www.theglamgaze.com",
-    },
+    publisher,
+    mainEntity: { "@id": publisher["@id"] },
   };
 
   return (

@@ -1,3 +1,4 @@
+import { publisher } from "@/app/publication.mjs";
 import Contact from "../component/Contact";
 
 // Constants
@@ -87,10 +88,7 @@ const jsonLd = {
       },
     },
     {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: SITE_NAME,
-      url: SITE_URL,
+      ...publisher,
       contactPoint: {
         "@type": "ContactPoint",
         email: "editorial@theglamgaze.com",
@@ -113,6 +111,11 @@ export default function EditorialPolicy() {
       title: "How We Report",
       content:
         "Fashion moves quickly. Information moves even faster. Our team follows industry developments, official announcements, interviews, public records, and firsthand reporting whenever available. Every story undergoes editorial review before publication.",
+    },
+    {
+      title: "News Briefs and Original Reporting",
+      content:
+        "We reserve short briefs for verified developments that readers need to know about now. Each brief identifies what changed, when it happened and the source. For evergreen guides, rankings and stories intended to answer recurring searches, editors require an original interview, a primary document we examined, expert input, data we analyzed or a distinctive argument supported by evidence. Rankings explain the selection criteria and how the options compare. We send summaries of existing coverage back for further reporting.",
     },
     {
       title: "Accuracy First",

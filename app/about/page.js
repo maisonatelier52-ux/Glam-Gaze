@@ -1,3 +1,4 @@
+import { publisher } from "@/app/publication.mjs";
 import Image from "next/image";
 import { BEAUTY_AND_STYLE_LABEL, CELEBRITY_STYLE_LABEL, FASHION_BUSINESS_LABEL, YOUTH_CULTURE_LABEL } from "@/app/category-labels";
 import Link from "next/link";
@@ -52,15 +53,7 @@ export default function AboutPage() {
     url: "https://www.theglamgaze.com/about",
     description:
       "Learn about GLAM GAZE, an independent fashion, beauty, culture and lifestyle publication covering the stories behind trends and the people shaping modern style.",
-    publisher: {
-      "@type": "Organization",
-      name: "GLAM GAZE",
-      url: "https://www.theglamgaze.com",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://www.theglamgaze.com/glam_gaze.png",
-      },
-    },
+    publisher,
   };
 
   const categories = [

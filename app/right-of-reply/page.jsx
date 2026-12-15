@@ -1,3 +1,4 @@
+import { publisher } from "@/app/publication.mjs";
 export async function generateMetadata() {
   const url = "https://www.theglamgaze.com/right-of-reply";
   const title = "Right of Reply Policy | GLAM GAZE";
@@ -53,22 +54,8 @@ export default function RightOfReplyPolicyPage() {
     url: "https://www.theglamgaze.com/right-of-reply",
     description:
       "GLAM GAZE's Right of Reply Policy explaining how individuals, brands, companies, and organizations can respond to information published in our reporting.",
-    publisher: {
-      "@type": "Organization",
-      name: "GLAM GAZE",
-      url: "https://www.theglamgaze.com",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://www.theglamgaze.com/glam_gaze.png",
-      },
-    },
-    mainEntity: {
-      "@type": "Organization",
-      name: "GLAM GAZE",
-      description:
-        "Independent digital publication covering fashion, beauty, culture, lifestyle, celebrity style, entertainment, and fashion business news.",
-      url: "https://www.theglamgaze.com",
-    },
+    publisher,
+    mainEntity: { "@id": publisher["@id"] },
   };
 
   return (
