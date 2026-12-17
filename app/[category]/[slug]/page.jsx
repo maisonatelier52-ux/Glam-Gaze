@@ -74,7 +74,7 @@ export async function generateMetadata({ params }) {
           url: imageUrl,
           width: 1200,
           height: 675,
-          alt: article.title,
+          alt: article.imageAlt || article.title,
         },
       ],
     },
@@ -120,6 +120,26 @@ export default async function ArticlePage({ params }) {
 
   const imageUrl = `${SITE_URL}${article.image}`;
   const parentCategory = getParentCategory(normalizedCategory);
+  const spotlight = article.layout === "spotlight";
+  const hero = (
+    <figure className={spotlight ? "w-full" : "w-full mb-6 sm:mb-8"}>
+      <Image
+        src={article.image}
+        alt={article.imageAlt || article.title}
+        width={article.imageWidth || 1200}
+        height={article.imageHeight || 700}
+        sizes={spotlight ? "(min-width: 1024px) 50vw, 100vw" : "(max-width: 1023px) calc(100vw - 32px), 768px"}
+        loading="eager"
+        fetchPriority="high"
+        className="w-full h-auto object-contain"
+      />
+      {spotlight && article.image_source && (
+        <figcaption className="mt-2 text-right font-sans text-xs text-gray-600">
+          Photo by {article.image_source}
+        </figcaption>
+      )}
+    </figure>
+  );
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -191,18 +211,24 @@ export default async function ArticlePage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
       />
   
-      <section className="px-4 sm:px-6 lg:px-8 py-8">
+      <section className={`px-4 sm:px-6 lg:px-8 py-8 ${spotlight ? "mx-auto max-w-7xl" : ""}`}>
 
         {/* HEADER */}
-        <div className="text-left">
+        <header className={spotlight ? "mb-8 grid items-center gap-4 border-b border-gray-300 pb-6 lg:grid-cols-2 lg:gap-12 lg:mb-12" : ""}>
+        <div className={spotlight ? "text-center" : "text-left"}>
 
           <p className="text-xs uppercase tracking-[2px] text-gray-500 mb-3">
             {getCategoryLabel(article.category)}
           </p>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-semibold leading-tight mb-4">
+          <h1 className={spotlight ? "text-balance text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl xl:text-6xl" : "text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-semibold leading-tight mb-4"}>
             {article.title}
           </h1>
+          {spotlight && (
+            <p className="mx-auto my-6 max-w-lg text-pretty font-serif text-lg italic leading-relaxed text-gray-700 sm:text-xl">
+              {article.dek}
+            </p>
+          )}
 
           <Link href={`/author/${author?.slug}`} title={`View ${author?.name || "Unknown"}`}>
             <p className="text-xs sm:text-sm text-black uppercase tracking-wide">
@@ -218,6 +244,8 @@ export default async function ArticlePage({ params }) {
             )}
           </p>
         </div>
+        {spotlight && hero}
+        </header>
 
         {/* GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
@@ -226,21 +254,19 @@ export default async function ArticlePage({ params }) {
           <article className="lg:col-span-2 max-w-3xl mx-auto lg:mx-0">
 
             {/* HERO IMAGE */}
-            <div className="w-full mb-6 sm:mb-8">
-              <Image
-                src={article.image}
-                alt={article.imageAlt || article.title}
-                width={article.imageWidth || 1200}
-                height={article.imageHeight || 700}
-                sizes="(max-width: 1023px) calc(100vw - 32px), 768px"
-                loading="eager"
-                fetchPriority="high"
-                className="w-full h-auto object-contain"
-              />
-            </div>
+            {!spotlight && hero}
 
             {/* CONTENT SECTIONS */}
-            <div className="prose max-w-none text-base sm:text-lg">
+            <div className={spotlight ? `
+              font-serif text-lg leading-relaxed sm:text-xl sm:leading-relaxed
+              [&_a]:underline [&_a]:decoration-gray-400 [&_a]:underline-offset-4 hover:[&_a]:decoration-black
+              [&_blockquote]:my-8 [&_blockquote]:border-y [&_blockquote]:border-gray-300
+              [&_blockquote]:py-6 [&_blockquote]:text-center [&_blockquote]:text-balance
+              [&_blockquote]:text-2xl [&_blockquote]:italic sm:[&_blockquote]:text-3xl
+              [&>div:first-child_p:first-child]:first-letter:float-left
+              [&>div:first-child_p:first-child]:first-letter:mr-2
+              [&>div:first-child_p:first-child]:first-letter:text-6xl
+            ` : "prose max-w-none text-base sm:text-lg"}>
 
               {[1, 2, 3, 4, 5, 6].map((num) => {
                 const section = article[`content_section_${num}`];
@@ -253,7 +279,7 @@ export default async function ArticlePage({ params }) {
                     {/* SECTION */}
                     {section?.trim() && (
                       <div
-                        className="prose max-w-none text-base sm:text-lg 
+                        className={`${spotlight ? "" : "prose max-w-none text-base sm:text-lg"}
 
                           [&_h1]:pt-6 [&_h1]:pb-3 
                           [&_h2]:pt-5 [&_h2]:pb-2 
@@ -271,7 +297,7 @@ export default async function ArticlePage({ params }) {
                           [&_li]:my-2 [&_li]:leading-relaxed
 
                           [&_u]:underline [&_u]:underline-offset-2
-                        "
+                        `}
                         dangerouslySetInnerHTML={{ __html: section }}
                       />
                     )}
