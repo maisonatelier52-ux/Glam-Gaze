@@ -105,6 +105,8 @@ export default function OwnershipFundingPage() {
               <h2 className="mt-4 text-3xl md:text-4xl font-serif">
                 Who We Are
               </h2>
+              {publisher.legalName && <p className="mt-4">Published by {publisher.legalName}</p>}
+              {process.env.GLAM_GAZE_OWNER && <p className="mt-4">Owned by {process.env.GLAM_GAZE_OWNER}</p>}
 
               <p className="mt-6 text-neutral-700 leading-8">
                 GLAM GAZE is an independent digital publication focused on
@@ -159,9 +161,8 @@ export default function OwnershipFundingPage() {
               </p>
 
               <p className="mt-4 text-neutral-700 leading-8">
-                These revenue sources help us continue producing fashion,
-                lifestyle, culture, and entertainment journalism for our
-                readers.
+                {process.env.GLAM_GAZE_FUNDING_DISCLOSURE ||
+                  "For details about ownership, funding or commercial relationships, contact editorial@theglamgaze.com."}
               </p>
             </section>
 

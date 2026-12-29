@@ -1,4 +1,4 @@
-import { publisher } from "@/app/publication.mjs";
+import { publisher, SITE_URL } from "@/app/publication.mjs";
 import { notFound } from "next/navigation";
 import { getCategoryLabel } from "@/app/category-labels";
 import Image from "next/image";
@@ -21,6 +21,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title: `${author.name} - GLAM GAZE`,
+    alternates: { canonical: `${SITE_URL}/author/${slug}` },
     description:
       author.meta_description ||
       `Read articles and insights by ${author.name} on GLAM GAZE.`,
@@ -64,7 +65,6 @@ export default async function AuthorPage({ params }) {
     .filter(Boolean);
 
   // JSON-LD
-  const SITE_URL = "https://www.theglamgaze.com";
   const authorUrl = `${SITE_URL}/author/${slug}`;
   const confirmedSocialProfiles = [
     author.reddit,

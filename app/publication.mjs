@@ -6,6 +6,8 @@ export const publisher = {
   "@type": "NewsMediaOrganization",
   "@id": SITE_URL + "/#organization",
   name: "Glam Gaze",
+  legalName: process.env.GLAM_GAZE_PUBLISHER_LEGAL_NAME?.trim() || undefined,
+  ownershipFundingInfo: SITE_URL + "/ownership-and-funding",
   url: SITE_URL,
   logo: { "@type": "ImageObject", url: SITE_URL + "/glam_gaze.png" },
   masthead: SITE_URL + "/our-team",

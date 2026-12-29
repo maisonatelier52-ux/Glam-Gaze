@@ -133,9 +133,9 @@ export default async function ArticlePage({ params }) {
         fetchPriority="high"
         className="w-full h-auto object-contain"
       />
-      {spotlight && article.image_source && (
+      {article.image_source && (
         <figcaption className="mt-2 text-right font-sans text-xs text-gray-600">
-          Photo by {article.image_source}
+          Image credit: {article.image_source}
         </figcaption>
       )}
     </figure>
@@ -151,6 +151,7 @@ export default async function ArticlePage({ params }) {
     },
 
     headline: article.title,
+    citation: article.sources?.map(source => source.url),
     description: article.excerpt,
 
     image: [...imageVariants(slug), imageUrl],
@@ -254,6 +255,7 @@ export default async function ArticlePage({ params }) {
           <article className="lg:col-span-2 max-w-3xl mx-auto lg:mx-0">
 
             {/* HERO IMAGE */}
+            {article.disclosure && <p className="mb-5 text-sm font-medium">{article.disclosure}</p>}
             {!spotlight && hero}
 
             {/* CONTENT SECTIONS */}
